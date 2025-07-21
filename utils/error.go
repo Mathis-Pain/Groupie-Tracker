@@ -12,7 +12,7 @@ var (
 )
 
 // execute notFoundhtml si erreur 404
-func NotFoundHandler(w http.ResponseWriter, _ *http.Request) {
+func NotFoundHandler(w http.ResponseWriter) {
 	w.WriteHeader(http.StatusNotFound)
 	notFoundhtml.Execute(w, nil)
 }

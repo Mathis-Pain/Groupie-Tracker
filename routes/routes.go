@@ -12,7 +12,7 @@ func InitRoutes() *http.ServeMux {
 	// Route d'accueil
 	mux.HandleFunc("/", func(w http.ResponseWriter, r *http.Request) {
 		if r.URL.Path != "/" {
-			utils.NotFoundHandler(w, r)
+			utils.NotFoundHandler(w)
 			return
 		}
 		handlers.HomeHandler(w, r)
