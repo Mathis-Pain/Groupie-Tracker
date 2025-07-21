@@ -3,11 +3,11 @@ package main
 import (
 	"encoding/json"
 	"fmt"
-	"groupie-tracker/handlers"
 	"groupie-tracker/utils"
+	"html/template"
 	"io"
+	"log"
 	"net/http"
-	"os"
 )
 
 type Artist struct {
@@ -53,17 +53,16 @@ func getArtists() []Artist {
 }
 
 func main() {
+	artists := getArtists()
+	if artists == nil {
+		return
+	}
 
 	// Démarrage serveur
 	//creation de la variable utilisé comme routeur
 	mux := http.NewServeMux()
 
-	artists := getArtists()
-	if artists == nil {
-		// utils.InternalServError(w)
-	}
-	fmt.Printf("\nSuccessfully fetched and unmarshalled %d artists.\n", len(artists))
-	os.Exit(0)
+	tmpl := template.Must(template.ParseFiles("templates/home.html"))
 
 	// Route d'accueil : uniquement si URL = "/"
 	mux.HandleFunc("/", func(w http.ResponseWriter, r *http.Request) {
@@ -72,7 +71,19 @@ func main() {
 			utils.NotFoundHandler(w, r)
 			return
 		}
-		handlers.HomeHandler(w, r)
+
+		data := struct {
+			Artists []Artist
+		}{
+			Artists: artists,
+		}
+		//handlers.HomeHandler(w, r)
+		err := tmpl.Execute(w, data)
+		if err != nil {
+			log.Println("Non execution template")
+			utils.InternalServError(w)
+
+		}
 	})
 
 	// fs cree un gestionnaire de fichier capable de repondre au requete http en renvoyant des fichier du dossier static
