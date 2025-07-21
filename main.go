@@ -22,7 +22,7 @@ func main() {
 		handlers.HomeHandler(w, r)
 	})
 
-	mux.HandleFunc("/artistList", handlers.ArtistListHandler)
+	mux.HandleFunc("/artistlist", handlers.ArtistListHandler)
 
 	// fs cree un gestionnaire de fichier capable de repondre au requete http en renvoyant des fichier du dossier static
 	fs := http.FileServer(http.Dir("static"))
