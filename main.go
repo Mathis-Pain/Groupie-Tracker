@@ -1,11 +1,56 @@
 package main
 
 import (
+	"encoding/json"
 	"fmt"
 	"groupie-tracker/handlers"
 	"groupie-tracker/utils"
+	"io"
 	"net/http"
+	"os"
 )
+
+type Artist struct {
+	ID           int      `json:"id"`
+	Image        string   `json:"image"`
+	Name         string   `json:"name"`
+	Members      []string `json:"members"`
+	CreationDate int      `json:"creationDate"`
+	FirstAlbum   string   `json:"firstAlbum"`
+}
+
+func getArtists() []Artist {
+	jsonURL := "https://groupietrackers.herokuapp.com/api/artists"
+
+	// HTTP GET request
+	resp, err := http.Get(jsonURL) // Récupère les données du fichier json (ou renvoie une erreur)
+	if err != nil {
+		return nil
+	}
+	defer resp.Body.Close() // Libère la mémoire crée pour la lecture du fichier à la fin de la fonction
+
+	// HTTP status code (200 OK).
+	if resp.StatusCode != http.StatusOK {
+		return nil
+	}
+
+	// Lis les données récupérées
+	body, err := io.ReadAll(resp.Body)
+	if err != nil {
+		return nil
+	}
+
+	// Crée une slice de structures Artist
+	var artists []Artist
+
+	// Replis chaque structure de la slice avec les données de l'artiste correspondant
+	err = json.Unmarshal(body, &artists)
+	if err != nil {
+		return nil
+	}
+
+	return artists
+}
 
 func main() {
 
@@ -13,8 +58,16 @@ func main() {
 	//creation de la variable utilisé comme routeur
 	mux := http.NewServeMux()
 
+	artists := getArtists()
+	if artists == nil {
+		// utils.InternalServError(w)
+	}
+	fmt.Printf("\nSuccessfully fetched and unmarshalled %d artists.\n", len(artists))
+	os.Exit(0)
+
 	// Route d'accueil : uniquement si URL = "/"
 	mux.HandleFunc("/", func(w http.ResponseWriter, r *http.Request) {
+
 		if r.URL.Path != "/" {
 			utils.NotFoundHandler(w, r)
 			return
