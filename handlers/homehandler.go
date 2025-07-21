@@ -5,8 +5,8 @@ import (
 	"net/http"
 )
 
-var homehtml = template.Must(template.ParseFiles("templates/home.html"))
+var HomeHtml = template.Must(template.ParseFiles("templates/home.html"))
 
 func HomeHandler(w http.ResponseWriter, _ *http.Request) {
-	homehtml.Execute(w, nil)
+	HomeHtml.Execute(w, nil)
 }
