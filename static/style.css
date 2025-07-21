@@ -1,0 +1,73 @@
+:root {
+    --color-hometitle:#b16222;
+    --font-hometitle:"Fascinate Inline", system-ui;
+    --color-linktext:#faf2b9;
+    --color-linkback:#daad6a;
+    --color-maintext:#42301d;
+}
+
+::selection {
+ background-color:var(--color-linktext);
+ color: var(--color-linkback);
+}
+
+::-moz-selection {
+ background-color:var(--color-medium);
+ color: var(--color-white);
+}
+
+
+
+body#home {
+    background-image: url(./homebackground.png);
+    background-size: cover;
+}
+
+#home h1 {
+    color:var(--color-hometitle);
+    font-family: var(--font-hometitle);
+    font-weight: 400;
+    font-size: 2.4em;
+    max-width: 1200px;
+    margin-bottom: 50px;
+}
+
+#home div, #home h1 {
+    text-align: center;
+}
+
+#home div {
+    max-width: 1120px;
+    padding:5px 40px;
+    font-family: "Baumans", system-ui;
+    font-weight: 460;
+    color:var(--color-maintext);
+}
+
+#home div#bottomline {
+    color:var(--color-hometitle);
+    text-align: right;
+    font-size:1.3em;
+    font-weight: 520;
+    margin-top:10px;
+    margin-bottom: 90px;
+    max-width: 1000px;
+}
+
+#home a {
+    padding:10px 20px;
+    text-align: center;
+    margin:auto;
+    background-color: var(--color-linkback);
+    border-radius: 5px;
+    text-decoration: none;
+    color:var(--color-linktext);
+    transition:0.4s;
+    font-size:1.2em;
+}
+
+#home a:hover {
+    letter-spacing: 5px;
+    transition:0.4s;
+    box-shadow: -4px 2px 2px #faf2b9b0;
+}
