@@ -9,6 +9,7 @@
   <body>
     {{range .Artists}}
     <div class="artist">
+      <a href="/artist/{{.ID}}">Page de l'artiste/groupe</a>
       <pre class="champ" id="image">{{.Image}}</pre>
       <pre class="champ" id="name">{{.Name}}</pre>
       <pre class="champ" id="members">{{.Members}}</pre>

@@ -19,8 +19,7 @@ type Artist struct {
 	FirstAlbum   string   `json:"firstAlbum"`
 }
 
-func getArtists() []Artist {
-	jsonURL := "https://groupietrackers.herokuapp.com/api/artists"
+func getArtists(jsonURL string) []Artist {
 
 	// HTTP GET request
 	resp, err := http.Get(jsonURL) // Récupère les données du fichier json (ou renvoie une erreur)
@@ -53,7 +52,7 @@ func getArtists() []Artist {
 }
 
 func main() {
-	artists := getArtists()
+	artists := getArtists("https://groupietrackers.herokuapp.com/api/artists")
 	if artists == nil {
 		return
 	}
