@@ -1,9 +1,11 @@
 :root {
     --color-hometitle:#b16222;
-    --font-hometitle:"Fascinate Inline", system-ui;
     --color-linktext:#faf2b9;
     --color-linkback:#daad6a;
     --color-maintext:#42301d;
+
+    --font-hometitle:"Fascinate Inline", system-ui;
+    --font-maintext:"Baumans", system-ui
 }
 
 ::selection {
@@ -28,7 +30,7 @@ body#home {
     font-family: var(--font-hometitle);
     font-weight: 400;
     font-size: 2.4em;
-    max-width: 1200px;
+    max-width: 65%;
     margin-bottom: 50px;
 }
 
@@ -37,9 +39,9 @@ body#home {
 }
 
 #home div {
-    max-width: 1120px;
+    max-width: 63%;
     padding:5px 40px;
-    font-family: "Baumans", system-ui;
+    font-family: var(--font-maintext);
     font-weight: 460;
     color:var(--color-maintext);
 }
@@ -51,7 +53,7 @@ body#home {
     font-weight: 520;
     margin-top:10px;
     margin-bottom: 90px;
-    max-width: 1000px;
+    max-width: 62%;
 }
 
 #home a {
