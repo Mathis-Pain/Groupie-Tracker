@@ -7,7 +7,7 @@ import (
 	"net/http"
 )
 
-var artistListHmtl = template.Must(template.ParseFiles("templates/artistList.html"))
+var artistListHmtl = template.Must(template.ParseFiles("templates/artistlist.html"))
 
 func ArtistListHandler(w http.ResponseWriter, _ *http.Request) {
 	artists := utils.GetArtists()
@@ -19,7 +19,7 @@ func ArtistListHandler(w http.ResponseWriter, _ *http.Request) {
 	}{
 		Artists: artists,
 	}
-	//handlers.HomeHandler(w, r)
+	//handlers.artistListHandler(w, r)
 	err := artistListHmtl.Execute(w, data)
 	if err != nil {
 		log.Println("Non execution template")

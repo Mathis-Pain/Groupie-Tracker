@@ -9,20 +9,22 @@
 }
 
 ::selection {
- background-color:var(--color-linktext);
- color: var(--color-linkback);
+  background-color: var(--color-linktext);
+  color: var(--color-linkback);
 }
 
 ::-moz-selection {
- background-color:var(--color-medium);
- color: var(--color-white);
+  background-color: var(--color-medium);
+  color: var(--color-white);
 }
 
-
-
 body#home {
-    background-image: url(./homebackground.png);
-    background-size: cover;
+  background-image: url(./homebackground.png);
+  background-size: cover;
+}
+body#artistlist {
+  background-image: url(./artistListBackground.png);
+  background-size: cover;
 }
 
 #home h1 {
@@ -34,8 +36,9 @@ body#home {
     margin-bottom: 50px;
 }
 
-#home div, #home h1 {
-    text-align: center;
+#home div,
+#home h1 {
+  text-align: center;
 }
 
 #home div {
@@ -57,19 +60,100 @@ body#home {
 }
 
 #home a {
-    padding:10px 20px;
-    text-align: center;
-    margin:auto;
-    background-color: var(--color-linkback);
-    border-radius: 5px;
-    text-decoration: none;
-    color:var(--color-linktext);
-    transition:0.4s;
-    font-size:1.2em;
+  padding: 10px 20px;
+  text-align: center;
+  margin: auto;
+  background-color: var(--color-linkback);
+  border-radius: 5px;
+  text-decoration: none;
+  color: var(--color-linktext);
+  transition: 0.4s;
+  font-size: 1.2em;
 }
 
 #home a:hover {
-    letter-spacing: 5px;
-    transition:0.4s;
-    box-shadow: -4px 2px 2px #faf2b9b0;
+  letter-spacing: 5px;
+  transition: 0.4s;
+  box-shadow: -4px 2px 2px #faf2b9b0;
+}
+
+body#error {
+  background-image: url(./homebackground.png);
+  background-size: cover;
+  display: flex;
+  flex-direction: column; /* empile les enfants verticalement */
+  justify-content: center; /* centre verticalement */
+  align-items: center; /* centre horizontalement */
+
+  height: 100vh; /* s'assurer que body fait toute la hauteur */
+  margin: 0; /* éviter marge par défaut */
+  padding: 0;
+}
+
+/* Conteneur flex pour les artistes */
+
+#artistcontainer {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+.artist {
+  display: flex;
+  background-image: url(./artistBackground.png);
+  background-size: 100%;
+  padding: 5px;
+  justify-content: center;
+  align-items: center;
+}
+.artist img {
+  margin-top: 6.5%;
+  margin-left: 3%;
+  max-width: 90%;
+  max-height: 90%;
+  align-content: center;
+}
+
+footer {
+  position: fixed;
+  bottom: 0;
+  right: 0;
+  box-sizing: border-box;
+  padding: 20px;
+  font-size: 14px;
+}
+.sign {
+  text-align: center;
+}
+footer h3 {
+  color: var(--color-hometitle);
+  margin-bottom: 0;
+}
+footer strong {
+  color: var(--color-hometitle);
+}
+#error h1 {
+  color: var(--color-hometitle);
+  font-family: var(--font-hometitle);
+  font-weight: 400;
+  font-size: 2.4em;
+  max-width: 1200px;
+  margin-bottom: 40px; /* espace sous le titre */
+  text-align: center; /* centrer le texte */
+}
+
+#error a {
+  padding: 10px 20px;
+  background-color: var(--color-linkback);
+  border-radius: 5px;
+  text-decoration: none;
+  color: var(--color-linktext);
+  transition: 0.4s;
+  font-size: 1.2em;
+  text-align: center;
+}
+
+#error a:hover {
+  letter-spacing: 5px;
+  box-shadow: -4px 2px 2px #faf2b9b0;
 }

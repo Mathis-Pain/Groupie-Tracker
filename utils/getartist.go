@@ -31,19 +31,19 @@ func GetArtists() []Artist {
 	}
 
 	// Lis les données récupérées
-	body, err := io.ReadAll(resp.Body)
+	content, err := io.ReadAll(resp.Body)
 	if err != nil {
 		return nil
 	}
 
 	// Crée une slice de structures Artist
-	var artists []Artist
+	var sliceStructArtists []Artist
 
 	// Replis chaque structure de la slice avec les données de l'artiste correspondant
-	err = json.Unmarshal(body, &artists)
+	err = json.Unmarshal(content, &sliceStructArtists)
 	if err != nil {
 		return nil
 	}
 
-	return artists
+	return sliceStructArtists
 }
