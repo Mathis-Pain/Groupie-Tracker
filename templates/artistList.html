@@ -4,17 +4,22 @@
     <link rel="icon" href="/static/favicon.ico" type="image/x-icon" />
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+     <link rel="stylesheet" href="/static/style.css" />
+
     <title>Groupie-tracker</title>
   </head>
-  <body>
+  <body id="artistlist">
+      <div id="artistcontainer">
     {{range .Artists}}
     <div class="artist">
-      <pre class="champ" id="image">{{.Image}}</pre>
-      <pre class="champ" id="name">{{.Name}}</pre>
-      <pre class="champ" id="members">{{.Members}}</pre>
+      <img class="champ image" src="{{.Image}}" />
+     <!--    <pre class="champ" id="name">{{.Name}}</pre>
+    <pre class="champ" id="members">{{.Members}}</pre>
       <pre class="champ" id="creationDate">{{.CreationDate}}</pre>
-      <pre class="champ" id="firstAlbum">{{.FirstAlbum}}</pre>
+      <pre class="champ" id="firstAlbum">{{.FirstAlbum}}</pre>-->
     </div>
     {{end}}
+     </div>
+    </body>
   </body>
 </html>
