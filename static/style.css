@@ -116,6 +116,15 @@ body#artistlist {
   background-image: url(./artistListBackground.png);
 }
 
+@media (orientation: landscape) {
+  #artistcontainer {
+    margin: 3%;
+    padding: 20px;
+    border-radius: 5px;
+    background: #faf2b98f;
+  }
+}
+
 #artistcontainer {
   display: flex;
   flex-direction: row;
