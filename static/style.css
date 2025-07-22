@@ -110,6 +110,15 @@ body#artistlist {
   background-image: url(./artistListBackground.png);
 }
 
+@media (orientation: landscape) {
+   #artistcontainer {
+  margin:3%;
+  padding:20px;
+  border-radius: 5px;
+  background:#faf2b98f;
+}
+}
+
 #artistcontainer {
   display: flex;
   flex-direction: row;
@@ -168,9 +177,10 @@ body#artistlist {
 }
 
 .veil {
-    position: absolute;
+    position: fixed;
     top:0;left:0;
-    width:100%;height:100%;
+    width: 100vw;   /* 100% of the viewport width */
+    height: 100vh;  /* 100% of the viewport height */
     backdrop-filter: blur(2px);
     opacity: 0;
     z-index: 0;
