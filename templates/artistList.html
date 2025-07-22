@@ -9,17 +9,13 @@
     <title>Groupie-tracker</title>
   </head>
   <body id="artistlist">
-      <div id="artistcontainer">
-    {{range .Artists}}
-    <div class="artist">
+  <div id="artistcontainer"> 
+  {{range .Artists}}
+   
+    <a href="/artist" class="artist">
       <img class="champ image" src="{{.Image}}" />
-     <!--    <pre class="champ" id="name">{{.Name}}</pre>
-    <pre class="champ" id="members">{{.Members}}</pre>
-      <pre class="champ" id="creationDate">{{.CreationDate}}</pre>
-      <pre class="champ" id="firstAlbum">{{.FirstAlbum}}</pre>-->
-    </div>
     {{end}}
-     </div>
+    </a>
     </body>
   </body>
 </html>
