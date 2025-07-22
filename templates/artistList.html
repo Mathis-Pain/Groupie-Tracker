@@ -11,8 +11,7 @@
   <body id="artistlist">
   <div id="artistcontainer"> 
   {{range .Artists}}
-   
-    <a href="/artist" class="artist">
+    <a href="/artist/{{.ID}}" class="artist">
       <img class="champ image" src="{{.Image}}" />
     {{end}}
     </a>
