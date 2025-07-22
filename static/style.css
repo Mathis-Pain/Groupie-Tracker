@@ -117,20 +117,72 @@ body#artistlist {
   justify-content: space-between;
   flex-wrap: wrap;
 }
+
 .artist {
+  position: relative;
   display: flex;
-  background-image: url(./artistBackground.png);
-  background-size: 100%;
-  padding: 5px;
+  width:194px;
+  height:200px;
   justify-content: center;
   align-items: center;
 }
+
+.artist-content {
+    position:absolute;
+    top:0;left:0;
+    background-image: url(./artistTicket.png);
+    background-position: top right;
+    width:194px;
+    height:200px;
+    z-index:1;
+    transition: all 0.4s ease;
+}
+
+.artist.switch-direction .artist-content{
+    left:auto;
+    right:0px;
+    
+}
+
+.artist:hover .artist-content {
+    transition: all 0.4s cubic-bezier(.19,.49,.72,.37), left 0.4s cubic-bezier(.19,.49,.72,2.37) 0.3s;
+    left:5px;
+}
+
+.artist.switch-direction:hover .artist-content {
+    transition: all 0.4s cubic-bezier(.19,.49,.72,.37), right 0.4s cubic-bezier(.19,.49,.72,2.37) 0.1s;
+    transition-delay: initial;
+    left:auto;
+    right:5px;
+}
+
+.artist:hover .artist-content{
+    width:490px;
+    z-index:3;
+}
+
 .artist img {
-  margin-top: 6.5%;
-  margin-left: 3%;
-  max-width: 90%;
-  max-height: 90%;
+  position: absolute;
+  right:16px;top:17px;
+  height:165px;width:166px;
   align-content: center;
+}
+
+.veil {
+    position: absolute;
+    top:0;left:0;
+    width:100%;height:100%;
+    backdrop-filter: blur(2px);
+    opacity: 0;
+    z-index: 0;
+    transition-delay: 0.4s;
+    transition: all 0.2s ease-in-out;
+}
+
+#artistcontainer:has(.artist:hover) .veil {
+    opacity: 1;    
+    z-index: 2;
+    transition: all 0.4s ease-in-out 0.4s, z-index 0.1s ease-in-out 0.05s;
 }
 
 
