@@ -18,35 +18,39 @@
   color: var(--color-white);
 }
 
-body#home {
-  background-image: url(./homebackground.png);
-  background-size: cover;
-}
-body#artistlist {
-  background-image: url(./artistListBackground.png);
+body {
   background-size: cover;
 }
 
-#home h1 {
+body#home, body#error {
+  background-image: url(./homebackground.png);
+}
+
+
+#home h1, #error h1 {
     color:var(--color-hometitle);
     font-family: var(--font-hometitle);
     font-weight: 400;
     font-size: 2.4em;
     max-width: 65%;
-    margin-bottom: 50px;
 }
 
-#home div,
 #home h1 {
+    margin-bottom: 50px;
+}
+#home div, #home h1, #error div {
   text-align: center;
 }
 
-#home div {
+#home div, #error div {
+    font-family: var(--font-maintext);
+    color:var(--color-maintext);
+}
+
+#home div, #error div {
     max-width: 63%;
     padding:5px 40px;
-    font-family: var(--font-maintext);
     font-weight: 460;
-    color:var(--color-maintext);
 }
 
 #home div#bottomline {
@@ -59,10 +63,13 @@ body#artistlist {
     max-width: 62%;
 }
 
-#home a {
+#home a { 
+    margin:auto;
+}
+
+#home a, #error a {
   padding: 10px 20px;
   text-align: center;
-  margin: auto;
   background-color: var(--color-linkback);
   border-radius: 5px;
   text-decoration: none;
@@ -71,15 +78,14 @@ body#artistlist {
   font-size: 1.2em;
 }
 
-#home a:hover {
+#home a:hover, #error a:hover {
   letter-spacing: 5px;
   transition: 0.4s;
   box-shadow: -4px 2px 2px #faf2b9b0;
 }
 
+/* Pages d'erreur */
 body#error {
-  background-image: url(./homebackground.png);
-  background-size: cover;
   display: flex;
   flex-direction: column; /* empile les enfants verticalement */
   justify-content: center; /* centre verticalement */
@@ -90,7 +96,20 @@ body#error {
   padding: 0;
 }
 
-/* Conteneur flex pour les artistes */
+#error h1 {
+  margin-bottom: 5px; /* espace sous le titre */
+}
+
+#error div {
+    padding-bottom: 20px;
+}
+
+
+
+/* Liste des artistes */
+body#artistlist {
+  background-image: url(./artistListBackground.png);
+}
 
 #artistcontainer {
   display: flex;
@@ -114,6 +133,8 @@ body#error {
   align-content: center;
 }
 
+
+/* Bas de la page d'accueil */
 footer {
   position: fixed;
   bottom: 0;
@@ -122,38 +143,20 @@ footer {
   padding: 20px;
   font-size: 14px;
 }
+
 .sign {
   text-align: center;
 }
+
 footer h3 {
   color: var(--color-hometitle);
   margin-bottom: 0;
 }
+
 footer strong {
   color: var(--color-hometitle);
 }
-#error h1 {
-  color: var(--color-hometitle);
-  font-family: var(--font-hometitle);
-  font-weight: 400;
-  font-size: 2.4em;
-  max-width: 1200px;
-  margin-bottom: 40px; /* espace sous le titre */
-  text-align: center; /* centrer le texte */
-}
 
-#error a {
-  padding: 10px 20px;
-  background-color: var(--color-linkback);
-  border-radius: 5px;
-  text-decoration: none;
-  color: var(--color-linktext);
-  transition: 0.4s;
-  font-size: 1.2em;
-  text-align: center;
-}
 
-#error a:hover {
-  letter-spacing: 5px;
-  box-shadow: -4px 2px 2px #faf2b9b0;
-}
+
+
