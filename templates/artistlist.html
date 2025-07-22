@@ -10,12 +10,16 @@
   </head>
   <body id="artistlist">
     <div id="artistcontainer">
+      <div class="veil"></div>
       {{range .Artists}}
       <a href="/artist/{{.ID}}" class="artist">
         <div class="artist-content">
           <img class="champ image" src="{{.Image}}" />
+        </div>
+      </a>
       {{end}}
     </div>
+
     <script src="../static/script.js"></script>
   </body>
 </html>
