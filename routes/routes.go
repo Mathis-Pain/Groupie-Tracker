@@ -22,7 +22,7 @@ func InitRoutes() *http.ServeMux {
 	mux.HandleFunc("/artistlist", handlers.ArtistListHandler)
 
 	// page artist
-	mux.HandleFunc("/artist", handlers.ArtistHandler)
+	mux.HandleFunc("/artist/", handlers.ArtistHandler)
 
 	// Fichiers statiques
 	fs := http.FileServer(http.Dir("static"))

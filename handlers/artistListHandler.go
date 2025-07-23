@@ -7,7 +7,7 @@ import (
 	"net/http"
 )
 
-var artistListHmtl = template.Must(template.ParseFiles("templates/artistList.html"))
+var artistListHmtl = template.Must(template.ParseFiles("templates/artistlist.html"))
 
 func ArtistListHandler(w http.ResponseWriter, _ *http.Request) {
 	artists := utils.GetArtists()
