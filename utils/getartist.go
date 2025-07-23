@@ -4,6 +4,7 @@ import (
 	"encoding/json"
 	"io"
 	"net/http"
+	"os"
 )
 
 type Artist struct {
@@ -13,6 +14,36 @@ type Artist struct {
 	Members      []string `json:"members"`
 	CreationDate int      `json:"creationDate"`
 	FirstAlbum   string   `json:"firstAlbum"`
+}
+
+func GetVideo(id int) string {
+	jsonFile, err := os.Open("./static/videos.json")
+	if err != nil {
+		return "Error opening file"
+	}
+
+	defer jsonFile.Close()
+
+	content, err := io.ReadAll(jsonFile)
+	if err != nil {
+		return "Error reading file"
+	}
+
+	type video struct {
+		ID   int    `json:"id"`
+		Link string `json:"video"`
+	}
+
+	var videolink video
+	var allvideos []video
+
+	err = json.Unmarshal(content, &allvideos)
+	if err != nil {
+		return "Error creating structure"
+	}
+
+	videolink = allvideos[id-1]
+	return videolink.Link
 }
 
 func GetArtists() []Artist {
