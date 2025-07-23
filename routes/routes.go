@@ -9,7 +9,7 @@ import (
 func InitRoutes() *http.ServeMux {
 	mux := http.NewServeMux()
 
-	// Route d'accueil
+	// Route Home
 	mux.HandleFunc("/", func(w http.ResponseWriter, r *http.Request) {
 		if r.URL.Path != "/" {
 			utils.NotFoundHandler(w)
@@ -18,13 +18,13 @@ func InitRoutes() *http.ServeMux {
 		handlers.HomeHandler(w, r)
 	})
 
-	// Liste des artistes
+	//Route List artists
 	mux.HandleFunc("/artistlist", handlers.ArtistListHandler)
 
-	// page artist
+	// Route page artist
 	mux.HandleFunc("/artist/", handlers.ArtistHandler)
 
-	// Fichiers statiques
+	// static file
 	fs := http.FileServer(http.Dir("static"))
 	mux.Handle("/static/", http.StripPrefix("/static/", fs))
 

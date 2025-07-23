@@ -19,27 +19,29 @@ func GetArtists() []Artist {
 	jsonURL := "https://groupietrackers.herokuapp.com/api/artists"
 
 	// HTTP GET request
-	resp, err := http.Get(jsonURL) // Récupère les données du fichier json (ou renvoie une erreur)
+	// Get data of json file (or return error)
+	resp, err := http.Get(jsonURL)
 	if err != nil {
 		return nil
 	}
-	defer resp.Body.Close() // Libère la mémoire crée pour la lecture du fichier à la fin de la fonction
+	// close to free memory at the end of the function
+	defer resp.Body.Close()
 
 	// HTTP status code (200 OK).
 	if resp.StatusCode != http.StatusOK {
 		return nil
 	}
 
-	// Lis les données récupérées
+	// Read file of get json
 	content, err := io.ReadAll(resp.Body)
 	if err != nil {
 		return nil
 	}
 
-	// Crée une slice de structures Artist
+	// Create slice structures Artist
 	var sliceStructArtists []Artist
 
-	// Replis chaque structure de la slice avec les données de l'artiste correspondant
+	// Add data of artist to sliceStructArtists
 	err = json.Unmarshal(content, &sliceStructArtists)
 	if err != nil {
 		return nil

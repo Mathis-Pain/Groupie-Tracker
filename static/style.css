@@ -91,27 +91,25 @@ body#error {
   box-shadow: -4px 2px 2px #faf2b9b0;
 }
 
-/* Pages d'erreur */
 body#error {
   display: flex;
-  flex-direction: column; /* empile les enfants verticalement */
-  justify-content: center; /* centre verticalement */
-  align-items: center; /* centre horizontalement */
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
 
-  height: 100vh; /* s'assurer que body fait toute la hauteur */
-  margin: 0; /* éviter marge par défaut */
+  height: 100vh;
+  margin: 0;
   padding: 0;
 }
 
 #error h1 {
-  margin-bottom: 5px; /* espace sous le titre */
+  margin-bottom: 5px;
 }
 
 #error div {
   padding-bottom: 20px;
 }
 
-/* Liste des artistes */
 body#artistlist {
   background-image: url(./artistListBackground.png);
 }
