@@ -9,6 +9,17 @@
     <title>Groupie-tracker</title>
   </head>
   <body id="artistlist">
+    <div class="searchbarre">
+      <form action="/search" method="GET">
+        <input
+          type="text"
+          class="search"
+          name="query"
+          placeholder="Recherche"
+        />
+        <input type="submit" class="submit" value="Go" />
+      </form>
+    </div>
     <div id="artistcontainer">
       <div class="veil"></div>
       {{range .Artists}}

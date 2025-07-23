@@ -114,6 +114,33 @@ body#artistlist {
   background-image: url(./artistListBackground.png);
 }
 
+.searchbarre form {
+  margin-top: 30px;
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+}
+.searchbarre .search {
+  z-index: 6;
+  background-color: rgba(255, 255, 255, 0.1);
+  padding: 12px 20px;
+  font-size: 1.1em;
+  width: 100%;
+  max-width: 400px;
+  border-radius: 5px 0px 0px 5px;
+}
+.searchbarre .search:focus {
+  background-color: white;
+  transition: background-color 0.3s ease;
+}
+.searchbarre .submit {
+  z-index: 6;
+  padding: 12px 20px;
+  font-size: 1.1em;
+  border-radius: 0px 5px 5px 0px;
+  background-color: var(--color-hometitle);
+  color: var(--color-linktext);
+}
 @media (orientation: landscape) {
   #artistcontainer {
     margin: 3%;
