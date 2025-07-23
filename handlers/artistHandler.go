@@ -36,13 +36,16 @@ func ArtistHandler(w http.ResponseWriter, r *http.Request) {
 
 	datesLoc := utils.GetDateLocations(id)
 	artist := artists[id-1]
+	video := utils.GetVideo(id)
 
 	data := struct {
 		DatesLoc []utils.AdaptedDateLoc
 		Artist   utils.Artist
+		Video    string
 	}{
 		DatesLoc: datesLoc,
 		Artist:   artist,
+		Video:    video,
 	}
 
 	err = artistHtml.Execute(w, data)

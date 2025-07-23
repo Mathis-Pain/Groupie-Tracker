@@ -7,19 +7,28 @@
     <link rel="stylesheet" href="/static/style.css" />
 
     <title>Groupie-tracker</title>
+
+    <style>
+      @import url("https://fonts.googleapis.com/css2?family=Baumans&family=Fascinate+Inline&display=swap");
+    </style>
   </head>
   <body id="artistlist">
-    <div class="searchbarre">
-      <form action="/search" method="GET">
-        <input
-          type="text"
-          class="search"
-          name="query"
-          placeholder="Recherche"
-        />
-        <input type="submit" class="submit" />
-      </form>
-    </div>
+    <header role="banner" class="header">
+      <a href="/">Accueil</a>
+      <h1>Groupie Tracker</h1>
+      <div class="searchbarre">
+        <form action="/search" method="GET">
+          <input
+            type="text"
+            class="search"
+            name="query"
+            placeholder="Recherche"
+          />
+          <input type="submit" class="submit" />
+        </form>
+      </div>
+    </header>
+
     <div id="artistcontainer">
       <div class="veil"></div>
       {{range .Artists}}

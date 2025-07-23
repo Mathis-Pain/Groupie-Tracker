@@ -35,17 +35,22 @@ body#error {
 }
 
 #home h1,
-#error h1 {
+#error h1, .header h1 {
   color: var(--color-hometitle);
   font-family: var(--font-hometitle);
   font-weight: 400;
   font-size: 2.4em;
+}
+
+#home h1,
+#error h1 {
   max-width: 65%;
 }
 
 #home h1 {
   margin-bottom: 50px;
 }
+
 #home div,
 #home h1,
 #error div {
@@ -112,6 +117,7 @@ body#error {
 
 body#artistlist {
   background-image: url(./artistListBackground.png);
+  padding-top:60px;
 }
 
 .searchbarre form {
@@ -241,11 +247,11 @@ body#artistlist {
 }
 
 .veil {
-  position: absolute;
+  position: fixed;
   top: 0;
   left: 0;
-  width: 100%;
-  height: 100%;
+  width: 100vw;
+  height: 100vh;
   backdrop-filter: blur(2px);
   opacity: 0;
   z-index: 0;
@@ -325,4 +331,43 @@ footer strong {
     letter-spacing: initial;
     filter: contrast(130%);
   }
+}
+
+/* Barre de haut de page */
+.header {
+    background-color: #42301d;
+    color:white;
+    margin:initial;
+    position:fixed;
+    top:0;left:0;
+    width:100%;
+    z-index:5;
+    padding:10px;
+}
+
+.header h1 {
+    text-align: center;
+    margin: initial;
+    padding: initial;
+}
+
+.header a {
+    position: absolute;
+    left:15px;top:15px;
+    color:white;
+    font-size: 1.3em;
+    font-family: var(--font-maintext);
+    text-decoration: none;
+    padding:10px;
+    padding-bottom: 5px;
+    transition: all 0.3s ease-in-out;
+    border-bottom: 2px dashed #42301d;
+}
+
+.header a:hover {
+    border-bottom: 2px dashed var(--color-linktext);
+    -webkit-box-shadow: 0px 14px 17px -9px  #faf2b98f;; 
+    box-shadow: 0px 14px 17px -9px  #faf2b98f;;
+    color:var(--color-linktext);
+    transition: all 0.3s ease-in-out;
 }
