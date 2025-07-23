@@ -13,18 +13,16 @@
   </head>
   <body>
     <div>
-    <img src="{{.Artist.Image}}" />
-    <pre class="champ" id="name">{{.Artist.Name}}</pre>
-    <pre class="champ" id="members">{{.Artist.Members}}</pre>
-    <pre class="champ" id="creationDate">{{.Artist.CreationDate}}</pre>
-    <pre class="champ" id="firstAlbum">{{.Artist.FirstAlbum}}</pre>
+      <img src="{{.Artist.Image}}" />
+      <pre class="champ" id="name">{{.Artist.Name}}</pre>
+      <pre class="champ" id="members">{{.Artist.Members}}</pre>
+      <pre class="champ" id="creationDate">{{.Artist.CreationDate}}</pre>
+      <pre class="champ" id="firstAlbum">{{.Artist.FirstAlbum}}</pre>
     </div>
     <div>
       {{range .DatesLoc}}
-      <h3> {{.Location}}</h3>
-      <p>
-        <br>{{range $d := .Dates}}{{$d}}<br>{{end}}
-      </p>
+      <h3>{{.Location}}</h3>
+      <p><br />{{range $d := .Dates}}{{$d}}<br />{{end}}</p>
       {{end}}
     </div>
   </body>
