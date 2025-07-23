@@ -14,6 +14,16 @@
       {{range .Artists}}
       <a href="/artist/{{.ID}}" class="artist">
         <div class="artist-content">
+          <div class="ticket-information">
+            <pre
+              class="champ"
+              id="name"
+            ><strong>Artist:</strong> {{.Name}}</pre>
+            <pre class="champ" id="creationDate">
+<strong>Date de création:</strong> {{.CreationDate}}</pre>
+            <pre class="champ" id="firstAlbum">
+<strong>Premier album:</strong> {{.FirstAlbum}}</pre>
+          </div>
           <img class="champ image" src="{{.Image}}" />
         </div>
       </a>

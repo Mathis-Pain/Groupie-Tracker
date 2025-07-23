@@ -163,7 +163,24 @@ body#artistlist {
     left 0.4s cubic-bezier(0.19, 0.49, 0.72, 2.37) 0.3s;
   left: 5px;
 }
+.ticket-information {
+  display: none;
+}
+.artist:hover .ticket-information {
+  display: block;
+  color: var(--color-linktext);
+  font-family: var(--font-maintext);
+  max-width: 250px;
+  margin-left: 30px;
+  margin-top: 30px;
+}
 
+.ticket-information pre {
+  white-space: pre-wrap;
+  word-break: break-word;
+  overflow-wrap: break-word;
+  max-width: 100%;
+}
 .artist.switch-direction:hover .artist-content {
   transition: all 0.4s cubic-bezier(0.19, 0.49, 0.72, 0.37),
     right 0.4s cubic-bezier(0.19, 0.49, 0.72, 2.37) 0.1s;
