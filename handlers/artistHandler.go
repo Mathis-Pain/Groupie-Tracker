@@ -3,6 +3,7 @@ package handlers
 import (
 	"groupie-tracker/utils"
 	"html/template"
+	"log"
 	"net/http"
 	"strconv"
 	"strings"
@@ -19,6 +20,7 @@ func ArtistHandler(w http.ResponseWriter, r *http.Request) {
 		http.NotFound(w, r)
 		return
 	}
+	log.Print(parts[1])
 
 	id, err := strconv.Atoi(parts[1])
 	if err != nil || id < 1 {
@@ -32,10 +34,20 @@ func ArtistHandler(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
+	datesLoc := utils.GetDateLocations(id)
 	artist := artists[id-1]
 
-	err = artistHtml.Execute(w, artist)
+	data := struct {
+		DatesLoc []utils.AdaptedDateLoc
+		Artist   utils.Artist
+	}{
+		DatesLoc: datesLoc,
+		Artist:   artist,
+	}
+
+	err = artistHtml.Execute(w, data)
 	if err != nil {
-		http.Error(w, "Template error", http.StatusInternalServerError)
+		//http.Error(w, "Template error", http.StatusInternalServerError)
+		log.Print("template error :", err)
 	}
 }
