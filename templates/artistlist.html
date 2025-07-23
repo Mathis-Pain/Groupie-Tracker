@@ -4,7 +4,7 @@
     <link rel="icon" href="/static/favicon.ico" type="image/x-icon" />
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link rel="stylesheet" href="/static/style.css" />
+     <link rel="stylesheet" href="/static/style.css" />
 
     <title>Groupie-tracker</title>
 
@@ -13,42 +13,12 @@
     </style>
   </head>
   <body id="artistlist">
-    <header role="banner" class="header">
-      <a href="/">Accueil</a>
-      <h1>Groupie Tracker</h1>
-        <form class="searchbar" action="/search" method="GET">
-          <input
-            type="text"
-            class="search"
-            name="query"
-            placeholder="Recherche"
-          />
-          <input type="submit" class="submit" />
-        </form>
-    </header>
-
-    <div id="artistcontainer">
-      <div class="veil"></div>
-      {{range .Artists}}
-      <a href="/artist/{{.ID}}" class="artist">
-        <div class="artist-content">
-          <div class="ticket-information">
-            <pre
-              class="champ"
-              id="name"
-            ><strong>{{.Name}}</strong></pre>
-            <pre class="champ" id="creationDate">
-<strong>Début de carrière :</strong> {{.CreationDate}}</pre>
-            <pre class="champ" id="firstAlbum">
-<strong>Premier album :</strong> <span>{{.FirstAlbum}}</span></pre>
-
-          </div>
-          <img class="champ image" src="{{.Image}}" />
-        </div>
-      </a>
-      {{end}}
-    </div>
-
-    <script src="../static/script.js"></script>
+  <div id="artistcontainer"> 
+  {{range .Artists}}
+    <a href="/artist/{{.ID}}" class="artist">
+      <img class="champ image" src="{{.Image}}" />
+    {{end}}
+    </a>
+    </body>
   </body>
 </html>
