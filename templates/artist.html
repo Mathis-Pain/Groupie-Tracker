@@ -11,33 +11,6 @@
       @import url("https://fonts.googleapis.com/css2?family=Baumans&family=Fascinate+Inline&display=swap");
     </style>
   </head>
-<<<<<<< HEAD
-  <body>
-    <body>
-      <div id="infoblock">
-        <img src="{{.Artist.Image}}" />
-        <div id="infoartist">
-          <p class="infos" id="name"><strong>Nom :</strong> {{.Artist.Name}}</p>
-          <p class="infos" id="members">
-            <strong>Membre(s) :</strong> {{range $i, $d := .Artist.Members}}{{if
-            $i}}, {{end}}{{$d}}{{end}}
-          </p>
-          <p class="infos" id="creationDate">
-            <strong>Création :</strong> {{.Artist.CreationDate}}
-          </p>
-          <p class="infos" id="firstAlbum">
-            <strong>Premier album :</strong> {{.Artist.FirstAlbum}}
-          </p>
-        </div>
-      </div>
-      <div>
-        {{range .DatesLoc}}
-        <h3>{{.Location}}</h3>
-        <p><br />{{range $d := .Dates}}{{$d}}<br />{{end}}</p>
-        {{end}}
-      </div>
-    </body>
-=======
   <body id="artist">
     <div class="artist-container">
       <div id="infoblock">
@@ -50,7 +23,7 @@
         </div>
       </div>
       <div class="column-container">
-        <img src="Ticket-artiste-BG.png" class="corner-image">
+        <img src="\static\Ticket-artiste-BG.png" class="corner-image">
         {{range .DatesLoc}}
         <div class="location-block">
         <h3> {{.Location}}</h3>
@@ -59,10 +32,10 @@
             <li>{{$d}}</li>
           {{end}}
         </ul>
+        <img src="\static\Guitar.png" class="guitar-img">
       </div>
       {{end}}
       </div>
     </div>
->>>>>>> 87cc4c3 (style on the dates and locations div)
   </body>
 </html>
