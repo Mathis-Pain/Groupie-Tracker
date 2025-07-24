@@ -35,7 +35,8 @@ body#error {
 }
 
 #home h1,
-#error h1, .header h1 {
+#error h1,
+.header h1 {
   color: var(--color-hometitle);
   font-family: var(--font-hometitle);
   font-weight: 400;
@@ -117,46 +118,7 @@ body#error {
 
 body#artistlist {
   background-image: url(./artistListBackground.png);
-  padding-top:60px;
-}
-
-.searchbarre form {
-  margin-top: 30px;
-  display: flex;
-  flex-direction: row;
-  justify-content: center;
-}
-.searchbarre .search {
-  z-index: 6;
-  background-color: rgba(255, 255, 255, 0.1);
-  padding: 12px 20px;
-  font-size: 1.1em;
-  width: 100%;
-  max-width: 400px;
-  border-radius: 5px 0px 0px 5px;
-}
-.searchbarre .search:focus {
-  background-color: var(--color-linkback);
-  color: var(--color-linktext);
-  transition: background-color 0.3s ease;
-  outline: var(--color-linkback);
-}
-.searchbarre .submit {
-  z-index: 6;
-  background-color: #b16222;
-  border-radius: 0px 5px 5px 0px;
-  background-image: url(./record_no_background.png);
-  background-size: contain; /* ou cover si tu préfères remplir */
-  background-repeat: no-repeat;
-  background-position: center;
-  padding: 12px 20px;
-  font-size: 1.1em;
-  border: none;
-  outline: none;
-  cursor: pointer;
-  font-size: 1.1em;
-  color: transparent;
-  text-indent: -9999px;
+  padding-top: 60px;
 }
 
 @media (orientation: landscape) {
@@ -335,39 +297,108 @@ footer strong {
 
 /* Barre de haut de page */
 .header {
-    background-color: #42301d;
-    color:white;
-    margin:initial;
-    position:fixed;
-    top:0;left:0;
-    width:100%;
-    z-index:5;
-    padding:10px;
+  background-color: #42301d;
+  color: white;
+  margin: initial;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 5;
+  padding: 10px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
 }
 
 .header h1 {
-    text-align: center;
-    margin: initial;
-    padding: initial;
+  margin: 0;
+  padding: 0;
+  font-size: 1.8em;
+  text-align: center;
 }
 
 .header a {
-    position: absolute;
-    left:15px;top:15px;
-    color:white;
-    font-size: 1.3em;
-    font-family: var(--font-maintext);
-    text-decoration: none;
-    padding:10px;
-    padding-bottom: 5px;
-    transition: all 0.3s ease-in-out;
-    border-bottom: 2px dashed #42301d;
+  position: static;
+  color: white;
+  font-size: 1.3em;
+  font-family: var(--font-maintext);
+  text-decoration: none;
+  padding: 10px;
+  padding-bottom: 5px;
+  border-bottom: 2px dashed #42301d;
+  transition: all 0.3s ease-in-out;
+}
+.header a:hover {
+  border-bottom: 2px dashed var(--color-linktext);
+  -webkit-box-shadow: 0px 14px 17px -9px #faf2b98f;
+  box-shadow: 0px 14px 17px -9px #faf2b98f;
+  color: var(--color-linktext);
+  transition: all 0.3s ease-in-out;
+}
+.header .searchbarre form {
+  display: inline-flex;
+  align-items: center;
+}
+.header .searchbarre .search {
+  z-index: 6;
+  background-color: rgba(255, 255, 255, 0.1);
+  padding: 12px 20px;
+  font-size: 1.1em;
+  width: 100%;
+  max-width: 400px;
+  border-radius: 5px 0px 0px 5px;
+}
+.header .searchbarre .search:focus {
+  background-color: var(--color-linkback);
+  color: var(--color-linktext);
+  transition: background-color 0.3s ease;
+  outline: var(--color-linkback);
+}
+.header .searchbarre .submit {
+  z-index: 6;
+  margin-right: 30px;
+  background-color: #b16222;
+  border-radius: 0px 5px 5px 0px;
+  background-image: url(./record_no_background.png);
+  background-size: contain; /* ou cover si tu préfères remplir */
+  background-repeat: no-repeat;
+  background-position: center;
+  padding: 13px 25px;
+  font-size: 1.1em;
+  border: none;
+  outline: none;
+  cursor: pointer;
+  font-size: 1.1em;
+  color: transparent;
+  text-indent: -9999px;
 }
 
-.header a:hover {
-    border-bottom: 2px dashed var(--color-linktext);
-    -webkit-box-shadow: 0px 14px 17px -9px  #faf2b98f;; 
-    box-shadow: 0px 14px 17px -9px  #faf2b98f;;
-    color:var(--color-linktext);
-    transition: all 0.3s ease-in-out;
+#infoblock {
+  width: 25%;
+  height: 400px;
+  margin: 25px;
+  background-color: #cc4e00;
+  border-radius: 10px;
+  font-family: var(--font-maintext);
+  text-align: center;
+}
+.infoartist {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+.infos {
+  font-size: 17px;
+  margin: auto;
+  padding: 5px;
+}
+
+#infoblock img {
+  border: 2px dashed white;
+  margin-top: 10px;
+  max-width: 200px;
+  width: 90%;
 }

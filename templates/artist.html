@@ -12,18 +12,29 @@
     </style>
   </head>
   <body>
-    <div>
-      <img src="{{.Artist.Image}}" />
-      <pre class="champ" id="name">{{.Artist.Name}}</pre>
-      <pre class="champ" id="members">{{.Artist.Members}}</pre>
-      <pre class="champ" id="creationDate">{{.Artist.CreationDate}}</pre>
-      <pre class="champ" id="firstAlbum">{{.Artist.FirstAlbum}}</pre>
-    </div>
-    <div>
-      {{range .DatesLoc}}
-      <h3>{{.Location}}</h3>
-      <p><br />{{range $d := .Dates}}{{$d}}<br />{{end}}</p>
-      {{end}}
-    </div>
+    <body>
+      <div id="infoblock">
+        <img src="{{.Artist.Image}}" />
+        <div id="infoartist">
+          <p class="infos" id="name"><strong>Nom :</strong> {{.Artist.Name}}</p>
+          <p class="infos" id="members">
+            <strong>Membre(s) :</strong> {{range $i, $d := .Artist.Members}}{{if
+            $i}}, {{end}}{{$d}}{{end}}
+          </p>
+          <p class="infos" id="creationDate">
+            <strong>Création :</strong> {{.Artist.CreationDate}}
+          </p>
+          <p class="infos" id="firstAlbum">
+            <strong>Premier album :</strong> {{.Artist.FirstAlbum}}
+          </p>
+        </div>
+      </div>
+      <div>
+        {{range .DatesLoc}}
+        <h3>{{.Location}}</h3>
+        <p><br />{{range $d := .Dates}}{{$d}}<br />{{end}}</p>
+        {{end}}
+      </div>
+    </body>
   </body>
 </html>
