@@ -3,8 +3,6 @@ package utils
 import (
 	"encoding/json"
 	"fmt"
-	"io"
-	"net/http"
 	"sort"
 )
 
@@ -24,30 +22,14 @@ type AdaptedDateLoc struct {
 func GetDateLocations(id int) []AdaptedDateLoc {
 	jsonURL := fmt.Sprint("https://groupietrackers.herokuapp.com/api/relation/", id)
 
-	//HTTP GET request
-	resp, err := http.Get(jsonURL) // Récupère les données du fichier json (ou renvoie une erreur)
-	if err != nil {
-		return nil
-	}
-
-	defer resp.Body.Close() // Libère la mémoire crée pour la lecture du fichier à la fin de la fonction
-
-	// HTTP status code (200 OK).
-	if resp.StatusCode != http.StatusOK {
-		return nil
-	}
-	//Lire la totalité du fichier
-	content, err := io.ReadAll(resp.Body)
-	if err != nil {
-		return nil
-	}
+	content := ReadJson(jsonURL)
 
 	var DatesLocationBrut DatesLoc
 
 	var adapted []AdaptedDateLoc
 
 	//Récupérer les données et les stocker dans la struct
-	err = json.Unmarshal(content, &DatesLocationBrut)
+	err := json.Unmarshal(content, &DatesLocationBrut)
 	if err != nil {
 		fmt.Println("Erreur Unmarshal :", err)
 		return nil
