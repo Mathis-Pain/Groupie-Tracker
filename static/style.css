@@ -4,7 +4,7 @@
   --color-linkback: #daad6a;
   --color-maintext: #42301d;
 
-  --font-hometitle: "Fascinate Inline", system-ui;
+  --font-hometitle: "Zen Tokyo Zoo", system-ui;
   --font-maintext: "Baumans", system-ui;
 }
 
@@ -40,7 +40,8 @@ body#error {
   color: var(--color-hometitle);
   font-family: var(--font-hometitle);
   font-weight: 400;
-  font-size: 2.4em;
+  font-size: 3.8em;
+  font-variant: small-caps;
 }
 
 #home h1,
@@ -169,15 +170,16 @@ body#artistlist {
   left: 5px;
 }
 .ticket-information {
-  display: none;
-}
-.artist:hover .ticket-information {
-  display: block;
+  opacity:0;
   color: var(--color-linktext);
   font-family: var(--font-maintext);
   max-width: 250px;
-  margin-left: 30px;
-  margin-top: 30px;
+  padding:5px 25px;
+  transition: inherit;
+}
+.artist:hover .ticket-information {
+  opacity:1;
+  transition: inherit;
 }
 
 .ticket-information pre {
@@ -185,7 +187,9 @@ body#artistlist {
   word-break: break-word;
   overflow-wrap: break-word;
   max-width: 100%;
+  margin-bottom: -3px;
 }
+
 .artist.switch-direction:hover .artist-content {
   transition: all 0.4s cubic-bezier(0.19, 0.49, 0.72, 0.37),
     right 0.4s cubic-bezier(0.19, 0.49, 0.72, 2.37) 0.1s;
@@ -219,6 +223,19 @@ body#artistlist {
   z-index: 0;
   transition-delay: 0.4s;
   transition: all 0.2s ease-in-out;
+}
+
+.champ#name {
+  text-align: center;
+  font-size: 1.1em;
+}
+
+.champ#firstAlbum span {
+  position:absolute;
+  right:230px;
+  width:80px;
+  text-align: center;
+  text-indent: 9px;
 }
 
 #artistcontainer:has(.artist:hover) .veil {
@@ -295,7 +312,7 @@ footer strong {
   }
 }
 
-/* Barre de haut de page */
+/* bar de haut de page */
 .header {
   background-color: #42301d;
   color: white;
@@ -315,7 +332,7 @@ footer strong {
 .header h1 {
   margin: 0;
   padding: 0;
-  font-size: 1.8em;
+  font-size: 2.5em;
   text-align: center;
 }
 
@@ -337,11 +354,13 @@ footer strong {
   color: var(--color-linktext);
   transition: all 0.3s ease-in-out;
 }
-.header .searchbarre form {
+.header .searchbar {
+  position: absolute;
+  right:30px;
   display: inline-flex;
   align-items: center;
 }
-.header .searchbarre .search {
+.header .searchbar .search {
   z-index: 6;
   background-color: rgba(255, 255, 255, 0.1);
   padding: 12px 20px;
@@ -350,13 +369,13 @@ footer strong {
   max-width: 400px;
   border-radius: 5px 0px 0px 5px;
 }
-.header .searchbarre .search:focus {
+.header .searchbar .search:focus {
   background-color: var(--color-linkback);
   color: var(--color-linktext);
   transition: background-color 0.3s ease;
   outline: var(--color-linkback);
 }
-.header .searchbarre .submit {
+.header .searchbar .submit {
   z-index: 6;
   margin-right: 30px;
   background-color: #b16222;
@@ -373,6 +392,10 @@ footer strong {
   font-size: 1.1em;
   color: transparent;
   text-indent: -9999px;
+}
+
+.header .searchbar .search::placeholder {
+  color:var(--color-hometitle);
 }
 
 #infoblock {
