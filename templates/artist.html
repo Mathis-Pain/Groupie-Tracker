@@ -23,7 +23,7 @@
         </div>
       </div>
       <div class="column-container">
-        <div class="videoblock"><img src="../static/Ticket-artiste-BG.png" class="corner-image">
+        <div class="videoblock"><img src="../static/Ticket-artiste-BG.png">
         <iframe width="300" height="150" src="{{.Video}}" frameborder="0" allow="accelerometer; encrypted-media; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
         </div>
         {{range .DatesLoc}}
@@ -34,9 +34,9 @@
             <li>{{$d}}</li>
           {{end}}
         </ul>
-        <img src="../static/Guitar.png" class="guitar-img">
       </div>
       {{end}}
+      <img src="../static/Guitar.png" class="guitar-img">
       </div>
     </div>
   </body>
