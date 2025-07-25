@@ -20,7 +20,6 @@ func ArtistHandler(w http.ResponseWriter, r *http.Request) {
 		http.NotFound(w, r)
 		return
 	}
-	log.Print(parts[1])
 
 	id, err := strconv.Atoi(parts[1])
 	if err != nil || id < 1 {
