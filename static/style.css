@@ -397,7 +397,7 @@ footer strong {
 
 #infoblock {
   width: 25%;
-  height: 400px;
+  height: 450px;
   margin: 25px;
   background-color: #cc4e00;
   border-radius: 10px;
@@ -435,7 +435,7 @@ footer strong {
   column-gap: 30px;
   width: 75%;
   margin: 0px;
-  height: 400px;
+  height: 450px;
   background-color: #7a2f00;
   border-radius: 10px;
   margin-left: 30px;
@@ -450,11 +450,11 @@ footer strong {
   width:250px;
 }
 
-.column-container::before {
+/* .column-container::before {
   content:"";
   display: block;
   height: 150px;
-}
+} */
 
 .location-block {
   break-inside: avoid;
@@ -483,4 +483,31 @@ footer strong {
   position: absolute;
   top: 270px;
   right: 150px;
+}
+
+/* Affichage de la vidéo */
+.videoblock {
+width:300px; height:150px;
+position: relative;
+margin:15px;
+}
+
+.videoblock img, .videoblock iframe {
+  position: absolute;
+  top:0;left:0;
+}
+
+.videoblock img {
+  background-color: #7a2f00;
+}
+
+.videoblock iframe {
+  z-index:3;
+  opacity: 0;
+  transition: 0.7s ease;
+}
+
+.videoblock:hover iframe {
+  opacity: 1;
+  transition: 0.5s ease;
 }
