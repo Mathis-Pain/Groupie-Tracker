@@ -1,0 +1,540 @@
+[
+  {
+    "state": "British Columbia - Colombie Britannique",
+    "cities": [
+      "Vancouver"
+    ]
+  },
+  {
+    "state": "California - Californie",
+    "cities": [
+      "Anaheim",
+      "Del Mar",
+      "Inglewood",
+      "Los Angeles",
+      "Oakland",
+      "Pico Rivera",
+      "California"
+    ]
+  },
+  {
+    "state": "Georgia - Georgie",
+    "cities": [
+      "Atlanta",
+      "Georgia"
+    ]
+  },
+  {
+    "state": "Illinois",
+    "cities": [
+      "Berwyn",
+      "Chicago",
+      "Rosemont"
+    ]
+  },
+  {
+    "state": "Indiana",
+    "cities": [
+      "Indianapolis"
+    ]
+  },
+  {
+    "state": "Louisiana - Louisiane",
+    "cities": [
+      "New Orleans", 
+      "Louisiana"
+    ]
+  },
+  {
+    "state": "Massachusetts",
+    "cities": [
+      "Boston"
+    ]
+  },
+  {
+    "state": "Michigan",
+    "cities": [
+      "Detroit",
+      "Grand Rapids"
+    ]
+  },
+  {
+    "state": "Minnesota",
+    "cities": [
+      "Minneapolis"
+    ]
+  },
+  {
+    "state": "Missouri",
+    "cities": [
+      "Kansas City",
+      "Montreal",
+      "St Louis"
+    ]
+  },
+  {
+    "state": "Nebraska",
+    "cities": [
+      "Omaha"
+    ]
+  },
+  {
+    "state": "Nevada",
+    "cities": [
+      "Las Vegas"
+    ]
+  },
+  {
+    "state": "New Jersey",
+    "cities": [
+      "Newark"
+    ]
+  },
+  {
+    "state": "New South Wales",
+    "cities": [
+      "New South Wales",
+      "Sydney"
+    ]
+  },
+  {
+    "state": "New York",
+    "cities": [
+      "Amityville",
+      "Brooklyn",
+      "New York",
+      "Uniondale"
+    ]
+  },
+  {
+    "state": "North Carolina - Caroline du Nord",
+    "cities": [
+      "Charlotte", 
+      "Noth Carolina"
+    ]
+  },
+  {
+    "state": "Ohio",
+    "cities": [
+      "Canton",
+      "Cincinnati",
+      "Cleveland",
+      "Toronto"
+    ]
+  },
+  {
+    "state": "Ontario",
+    "cities": [
+      "Toronto",
+      "Windsor"
+    ]
+  },
+  {
+    "state": "Pennsylvania - Pennsylvanie",
+    "cities": [
+      "Hershey",
+      "Philadelphia",
+      "Pittsburgh", 
+      "Pennsylvania"
+    ]
+  },
+  {
+    "state": "Quebec - Québec",
+    "cities": [
+      "Quebec"
+    ]
+  },
+  {
+    "state": "Queensland",
+    "cities": [
+      "Brisbane",
+      "Queensland"
+    ]
+  },
+  {
+    "state": "South Carolina - Caroline du Sud",
+    "cities": [
+      "Columbia",
+      "South Carolina"
+    ]
+  },
+  {
+    "state": "Texas",
+    "cities": [
+      "Dallas",
+      "Houston"
+    ]
+  },
+  {
+    "state": "Victoria, Australia - Australie",
+    "cities": [
+      "Melbourne",
+      "Victoria",
+      "West Melbourne"
+    ]
+  },
+  {
+    "state": "Washington",
+    "cities": [
+      "Seattle",
+      "Washington"
+    ]
+  },
+  {
+    "state": "Western Australia - Australie Occidentale",
+    "cities": [
+      "Burswood"
+    ]
+  },
+  {
+    "state": "Wisconsin",
+    "cities": [
+      "Madison"
+    ]
+  }, 
+  {
+    "state": "Allemagne",
+    "cities": [
+      "Berlin",
+      "Cuxhaven",
+      "Dusseldorf",
+      "Frankfurt",
+      "Hamburg",
+      "Leipzig",
+      "Mannheim",
+      "Merkers",
+      "Monchengladbach",
+      "Munich",
+      "Salem",
+      "Scheessel"
+    ]
+  },
+  {
+    "state": "Antilles néerlandaises",
+    "cities": [
+      "Willemstad"
+    ]
+  },
+  {
+    "state": "Arabie Saoudite",
+    "cities": [
+      "Riyadh"
+    ]
+  },
+  {
+    "state": "Argentine",
+    "cities": [
+      "Buenos Aires",
+      "La Plata",
+      "San Isidro"
+    ]
+  },
+  {
+    "state": "Autriche",
+    "cities": [
+      "Klagenfurt",
+      "Nickelsdorf",
+      "Vienna",
+      "Vienne"
+    ]
+  },
+  {
+    "state": "Belgique",
+    "cities": [
+      "Antwerp",
+      "Anvers",
+      "Rotselaar",
+      "Werchter"
+    ]
+  },
+  {
+    "state": "Biélorussie",
+    "cities": [
+      "Minsk"
+    ]
+  },
+  {
+    "state": "Brésil",
+    "cities": [
+      "Belo Horizonte",
+      "Brasilia",
+      "Porto Alegre",
+      "Recife",
+      "Rio De Janeiro",
+      "Sao Paulo",
+      "São Paulo"
+    ]
+  },
+  {
+    "state": "Chili",
+    "cities": [
+      "Santiago"
+    ]
+  },
+  {
+    "state": "Chine",
+    "cities": [
+      "Changzhou",
+      "Hong Kong",
+      "Huizhou",
+      "Sanya"
+    ]
+  },
+  {
+    "state": "Colombie",
+    "cities": [
+      "Bogota"
+    ]
+  },
+  {
+    "state": "Corée du Sud",
+    "cities": [
+      "Seoul"
+    ]
+  },
+  {
+    "state": "Costa Rica",
+    "cities": [
+      "San Jose"
+    ]
+  },
+  {
+    "state": "Danemark",
+    "cities": [
+      "Aalborg",
+      "Aarhus",
+      "Copenhagen",
+      "Copenhague",
+      "Skanderborg"
+    ]
+  },
+  {
+    "state": "Espagne",
+    "cities": [
+      "Barcelona",
+      "Bilbao",
+      "Burriana",
+      "Madrid",
+      "Seville",
+      "Séville",
+      "Zaragoza"
+    ]
+  },
+  {
+    "state": "Finlande",
+    "cities": [
+      "Oulu",
+      "Turku"
+    ]
+  },
+  {
+    "state": "France",
+    "cities": [
+      "Arras",
+      "Boulogne Billancourt",
+      "Freyming Merlebach",
+      "Lyon",
+      "Nimes",
+      "Pagney Derriere Barine",
+      "Paris",
+      "Sochaux"
+    ]
+  },
+  {
+    "state": "Grèce",
+    "cities": [
+      "Athens",
+      "Athènes"
+    ]
+  },
+  {
+    "state": "Hongrie",
+    "cities": [
+      "Budapest"
+    ]
+  },
+  {
+    "state": "Inde",
+    "cities": [
+      "Mumbai"
+    ]
+  },
+  {
+    "state": "Indonésie",
+    "cities": [
+      "Jakarta",
+      "Yogyakarta"
+    ]
+  },
+  {
+    "state": "Irlande",
+    "cities": [
+      "Dublin"
+    ]
+  },
+  {
+    "state": "Italie",
+    "cities": [
+      "Florence",
+      "Imola",
+      "Milan"
+    ]
+  },
+  {
+    "state": "Japon",
+    "cities": [
+      "Nagoya",
+      "Osaka",
+      "Saitama"
+    ]
+  },
+  {
+    "state": "Mexique",
+    "cities": [
+      "Mexico City",
+      "Monterrey",
+      "Playa Del Carmen"
+    ]
+  },
+  {
+    "state": "Norvège",
+    "cities": [
+      "Oslo"
+    ]
+  },
+  {
+    "state": "Nouvelle-Calédonie",
+    "cities": [
+      "Noumea"
+    ]
+  },
+  {
+    "state": "Nouvelle-Zélande",
+    "cities": [
+      "Auckland",
+      "Dunedin",
+      "Penrose",
+      "Wellington"
+    ]
+  },
+  {
+    "state": "Pays-Bas",
+    "cities": [
+      "Amsterdam",
+      "Eindhoven",
+      "Groningen",
+      "Landgraaf"
+    ]
+  },
+  {
+    "state": "Philippines",
+    "cities": [
+      "Manila"
+    ]
+  },
+  {
+    "state": "Pologne",
+    "cities": [
+      "Cracovie",
+      "Gdynia",
+      "Krakow",
+      "Varsovie",
+      "Warsaw"
+    ]
+  },
+  {
+    "state": "Polynésie française",
+    "cities": [
+      "Papeete"
+    ]
+  },
+  {
+    "state": "Portugal",
+    "cities": [
+      "Lisbon",
+      "Lisbonne"
+    ]
+  },
+  {
+    "state": "Pérou",
+    "cities": [
+      "Lima"
+    ]
+  },
+  {
+    "state": "Qatar",
+    "cities": [
+      "Doha"
+    ]
+  },
+  {
+    "state": "Roumanie",
+    "cities": [
+      "Napoca"
+    ]
+  },
+  {
+    "state": "Royaume-Uni",
+    "cities": [
+      "Aberdeen",
+      "Birmingham",
+      "Brixton",
+      "Cardiff",
+      "Glasgow",
+      "London",
+      "Londres",
+      "Manchester",
+      "Westcliff On Sea"
+    ]
+  },
+  {
+    "state": "Slovaquie",
+    "cities": [
+      "Bratislava"
+    ]
+  },
+  {
+    "state": "Suisse",
+    "cities": [
+      "Frauenfeld",
+      "Lausanne",
+      "Sion",
+      "St Gallen",
+      "Zurich"
+    ]
+  },
+  {
+    "state": "Suède",
+    "cities": [
+      "Gothenburg",
+      "Göteborg",
+      "Stockholm"
+    ]
+  },
+  {
+    "state": "Taïwan",
+    "cities": [
+      "Taipei"
+    ]
+  },
+  {
+    "state": "Tchéquie",
+    "cities": [
+      "Ostrava",
+      "Prague"
+    ]
+  },
+  {
+    "state": "Thaïlande",
+    "cities": [
+      "Bangkok"
+    ]
+  },
+  {
+    "state": "Émirats arabes unis",
+    "cities": [
+      "Abu Dhabi",
+      "Dubai"
+    ]
+  }
+]
