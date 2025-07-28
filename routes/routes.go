@@ -20,10 +20,10 @@ func InitRoutes() *http.ServeMux {
 
 	//Route List artists
 	mux.HandleFunc("/artistlist", handlers.ArtistListHandler)
-
 	// Route page artist
 	mux.HandleFunc("/artist/", handlers.ArtistHandler)
-
+	// Search barre
+	mux.HandleFunc("/search", handlers.SearchHandler)
 	// static file
 	fs := http.FileServer(http.Dir("static"))
 	mux.Handle("/static/", http.StripPrefix("/static/", fs))

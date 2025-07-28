@@ -1,13 +1,15 @@
+/* Définition des variables CSS */
 :root {
   --color-hometitle: #b16222;
   --color-linktext: #faf2b9;
   --color-linkback: #daad6a;
   --color-maintext: #42301d;
 
-  --font-hometitle: "Fascinate Inline", system-ui;
+  --font-hometitle: "Zen Tokyo Zoo", system-ui;
   --font-maintext: "Baumans", system-ui;
 }
 
+/* Pseudo élément "sélection" pour changer les couleurs de fond et d'écriture lorsqu'on sélectionne du texte */
 ::selection {
   background-color: var(--color-linktext);
   color: var(--color-linkback);
@@ -18,29 +20,45 @@
   color: var(--color-white);
 }
 
+/************************** Fonds de pages et structure du body **************************/
 body {
   background-size: cover;
 }
 
+/* Page d'accueil et pages d'erreur */
 body#home,
 body#error {
   background-image: url(./homebackground.png);
 }
 
-#home div,
-#error div {
-  max-width: 63%;
-  padding: 5px 40px;
-  font-weight: 460;
+body#error {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+
+  height: 100vh;
+  margin: 0;
+  padding: 0;
 }
 
+/* Page liste des artistes et pages artistes */
+body#artistlist, body#artist {
+  background-image: url(./artistListBackground.png);
+  padding-top: 60px;
+}
+
+
+/************************** Format de la page d'accueil et des erreurs **************************/
+/* Titre ou nom de l'erreur */
 #home h1,
 #error h1,
 .header h1 {
   color: var(--color-hometitle);
   font-family: var(--font-hometitle);
   font-weight: 400;
-  font-size: 2.4em;
+  font-size: 3.8em;
+  font-variant: small-caps;
 }
 
 #home h1,
@@ -50,6 +68,18 @@ body#error {
 
 #home h1 {
   margin-bottom: 50px;
+}
+
+#error h1 {
+  margin-bottom: 5px;
+}
+
+/* Texte intérieur de la page */
+#home div,
+#error div {
+  max-width: 63%;
+  padding: 5px 40px;
+  font-weight: 460;
 }
 
 #home div,
@@ -64,6 +94,10 @@ body#error {
   color: var(--color-maintext);
 }
 
+#error div {
+  padding-bottom: 20px;
+}
+
 #home div#bottomline {
   color: var(--color-hometitle);
   text-align: right;
@@ -74,6 +108,7 @@ body#error {
   max-width: 62%;
 }
 
+/* Liens principaux */
 #home a {
   margin: auto;
 }
@@ -95,136 +130,6 @@ body#error {
   letter-spacing: 5px;
   transition: 0.4s;
   box-shadow: -4px 2px 2px #faf2b9b0;
-}
-
-body#error {
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-
-  height: 100vh;
-  margin: 0;
-  padding: 0;
-}
-
-#error h1 {
-  margin-bottom: 5px;
-}
-
-#error div {
-  padding-bottom: 20px;
-}
-
-body#artistlist {
-  background-image: url(./artistListBackground.png);
-  padding-top: 60px;
-}
-
-@media (orientation: landscape) {
-  #artistcontainer {
-    margin: 3%;
-    padding: 20px;
-    border-radius: 5px;
-    background: #faf2b98f;
-  }
-}
-
-#artistcontainer {
-  display: flex;
-  flex-direction: row;
-  justify-content: space-between;
-  flex-wrap: wrap;
-}
-
-.artist {
-  position: relative;
-  display: flex;
-  width: 194px;
-  height: 200px;
-  justify-content: center;
-  align-items: center;
-}
-
-.artist-content {
-  position: absolute;
-  top: 0;
-  left: 0;
-  background-image: url(./artistTicket.png);
-  background-position: top right;
-  width: 194px;
-  height: 200px;
-  z-index: 1;
-  transition: all 0.4s ease;
-}
-
-.artist.switch-direction .artist-content {
-  left: auto;
-  right: 0px;
-}
-
-.artist:hover .artist-content {
-  transition: all 0.4s cubic-bezier(0.19, 0.49, 0.72, 0.37),
-    left 0.4s cubic-bezier(0.19, 0.49, 0.72, 2.37) 0.3s;
-  left: 5px;
-}
-.ticket-information {
-  display: none;
-}
-.artist:hover .ticket-information {
-  display: block;
-  color: var(--color-linktext);
-  font-family: var(--font-maintext);
-  max-width: 250px;
-  margin-left: 30px;
-  margin-top: 30px;
-}
-
-.ticket-information pre {
-  white-space: pre-wrap;
-  word-break: break-word;
-  overflow-wrap: break-word;
-  max-width: 100%;
-}
-.artist.switch-direction:hover .artist-content {
-  transition: all 0.4s cubic-bezier(0.19, 0.49, 0.72, 0.37),
-    right 0.4s cubic-bezier(0.19, 0.49, 0.72, 2.37) 0.1s;
-  transition-delay: initial;
-  left: auto;
-  right: 5px;
-}
-
-.artist:hover .artist-content {
-  width: 490px;
-  z-index: 3;
-}
-
-.artist img {
-  position: absolute;
-  right: 16px;
-  top: 17px;
-  height: 165px;
-  width: 166px;
-  align-content: center;
-}
-
-.veil {
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 100vw;
-  height: 100vh;
-  backdrop-filter: blur(2px);
-  opacity: 0;
-  z-index: 0;
-  transition-delay: 0.4s;
-  transition: all 0.2s ease-in-out;
-}
-
-#artistcontainer:has(.artist:hover) .veil {
-  opacity: 1;
-  z-index: 2;
-  transition: all 0.4s ease-in-out 0.4s, z-index 0.1s ease-in-out 0.05s;
 }
 
 /* Bas de la page d'accueil */
@@ -250,52 +155,142 @@ footer strong {
   color: var(--color-hometitle);
 }
 
-/* Accueil version téléphone */
-@media (orientation: portrait) {
-  body#home,
-  body#error {
-    background-image: url(./phone-homebackground.png);
-    background-size: cover;
-  }
 
-  #home div,
-  #error div {
-    max-width: 80%;
-    padding: 5px 40px;
-    font-weight: 460;
-  }
 
-  footer {
-    position: initial;
-  }
-
-  .artist,
-  .artist-content {
-    width: 100%;
-  }
-
-  .artist:hover .artist-content {
-    filter: contrast(130%);
-    -webkit-box-shadow: -1px 1px 29px 33px rgba(252, 208, 194, 0.3);
-    box-shadow: -1px 1px 29px 33px rgba(252, 208, 194, 0.3);
-  }
-
-  .artist.switch-direction:hover .artist-content {
-    right: 2px;
-  }
-
-  .veil {
-    display: none !important;
-  }
-
-  #home a:hover,
-  #error a:hover {
-    letter-spacing: initial;
-    filter: contrast(130%);
+/************************** Affichage de la liste des artistes **************************/
+/* Spécificité de la version ordinateur */
+@media (orientation: landscape) {
+  #artistcontainer {
+    margin: 3%;
+    padding: 20px;
+    border-radius: 5px;
+    background: #faf2b98f;
   }
 }
 
-/* Barre de haut de page */
+/* Bloc contenant la liste des artistes */
+#artistcontainer {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+
+/****** Bloc pour un artiste ******/
+/* Taille fixe du ticket quand rien n'est survolé */
+.artist {
+  position: relative;
+  display: flex;
+  width: 194px;
+  height: 200px;
+  justify-content: center;
+  align-items: center;
+}
+
+/* Largeur variable du ticket et effet au survol (dans un bloc à part pour éviter de décaler les autres artistes) */
+.artist-content {
+  position: absolute;
+  top: 0;
+  left: 0;
+  background-image: url(./artistTicket.png);
+  background-position: top right;
+  width: 194px;
+  height: 200px;
+  z-index: 1;
+  transition: all 0.4s ease;
+}
+
+.artist:hover .artist-content {
+  width: 490px;
+  z-index: 3;
+  transition: all 0.4s cubic-bezier(0.19, 0.49, 0.72, 0.37),
+    left 0.4s cubic-bezier(0.19, 0.49, 0.72, 2.37) 0.3s;
+  left: 5px;
+}
+
+/* Règle spéciale pour les tickets sur le bord droit de l'écran */
+.artist.switch-direction .artist-content {
+  left: auto;
+  right: 0px;
+}
+
+.artist.switch-direction:hover .artist-content {
+  transition: all 0.4s cubic-bezier(0.19, 0.49, 0.72, 0.37),
+    right 0.4s cubic-bezier(0.19, 0.49, 0.72, 2.37) 0.1s;
+  transition-delay: initial;
+  left: auto;
+  right: 5px;
+}
+
+/*** Informations à l'intérieur du ticket ***/
+.ticket-information {
+  opacity:0;
+  color: var(--color-linktext);
+  font-family: var(--font-maintext);
+  max-width: 250px;
+  padding:5px 25px;
+  transition: inherit;
+}
+
+.ticket-information pre {
+  white-space: pre-wrap;
+  word-break: break-word;
+  overflow-wrap: break-word;
+  max-width: 100%;
+  margin-bottom: -3px;
+}
+
+.artist:hover .ticket-information {
+  opacity:1;
+  transition: inherit;
+}
+
+.artist img {
+  position: absolute;
+  right: 16px;
+  top: 17px;
+  height: 165px;
+  width: 166px;
+  align-content: center;
+}
+
+/* Affichage du nom de l'artiste */
+.champ#name {
+  text-align: center;
+  font-size: 1.1em;
+}
+
+/* Placement spécial pour la date de création du premier album */
+.champ#firstAlbum span {
+  position:absolute;
+  right:230px;
+  width:80px;
+  text-align: center;
+  text-indent: 9px;
+}
+
+/***** Effet de flou sur le reste de la page au survol d'un artiste *****/
+#artistcontainer:has(.artist:hover) .veil {
+  opacity: 1;
+  z-index: 2;
+  transition: all 0.4s ease-in-out 0.4s, z-index 0.1s ease-in-out 0.05s;
+}
+
+.veil {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  backdrop-filter: blur(2px);
+  opacity: 0;
+  z-index: 0;
+  transition-delay: 0.4s;
+  transition: all 0.2s ease-in-out;
+}
+
+/************************** Barre de haut de page **************************/
+/* Affichage général de la barre */
 .header {
   background-color: #42301d;
   color: white;
@@ -306,26 +301,25 @@ footer strong {
   width: 100%;
   z-index: 5;
   padding: 10px 20px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 20px;
-}
-
-.header h1 {
-  margin: 0;
-  padding: 0;
-  font-size: 1.8em;
   text-align: center;
 }
 
+/* Affichage du titre */
+.header h1 {
+  margin: 0;
+  padding: 0;
+  font-size: 2.5em;
+  text-align: center;
+}
+
+/* Aspect des liens */
 .header a {
-  position: static;
+  position: absolute;
   color: white;
   font-size: 1.3em;
   font-family: var(--font-maintext);
   text-decoration: none;
-  padding: 10px;
+  top:25px;left:15px;
   padding-bottom: 5px;
   border-bottom: 2px dashed #42301d;
   transition: all 0.3s ease-in-out;
@@ -337,11 +331,18 @@ footer strong {
   color: var(--color-linktext);
   transition: all 0.3s ease-in-out;
 }
-.header .searchbarre form {
+
+/*** Barre de recherche ***/
+/* Placement */
+.header .searchbar {
+  position: absolute;
+  right:30px;top:12px;
   display: inline-flex;
   align-items: center;
 }
-.header .searchbarre .search {
+
+/* Aspect de la zone de texte */
+.header .searchbar .search {
   z-index: 6;
   background-color: rgba(255, 255, 255, 0.1);
   padding: 12px 20px;
@@ -350,19 +351,26 @@ footer strong {
   max-width: 400px;
   border-radius: 5px 0px 0px 5px;
 }
-.header .searchbarre .search:focus {
+
+.header .searchbar .search::placeholder {
+  color:var(--color-hometitle);
+}
+
+/* Aspect de la zone de texte lorsqu'elle est active */
+.header .searchbar .search:focus {
   background-color: var(--color-linkback);
   color: var(--color-linktext);
   transition: background-color 0.3s ease;
   outline: var(--color-linkback);
 }
-.header .searchbarre .submit {
+/* Aspect du bouton */
+.header .searchbar .submit {
   z-index: 6;
   margin-right: 30px;
   background-color: #b16222;
   border-radius: 0px 5px 5px 0px;
   background-image: url(./record_no_background.png);
-  background-size: contain; /* ou cover si tu préfères remplir */
+  background-size: contain;
   background-repeat: no-repeat;
   background-position: center;
   padding: 13px 25px;
@@ -375,15 +383,35 @@ footer strong {
   text-indent: -9999px;
 }
 
+/************************** Page artiste **************************/
+/* Bloc général */
+.artist-container {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+}
+
+/***** Bloc de gauche (nom, image et infos de l'artiste) *****/
 #infoblock {
   width: 25%;
-  height: 400px;
+  min-height: 400px;
+  max-height:550px;
   margin: 25px;
   background-color: #cc4e00;
   border-radius: 10px;
   font-family: var(--font-maintext);
   text-align: center;
 }
+
+/* Image de l'artiste */
+#infoblock img {
+  border: 2px dashed white;
+  margin-top: 10px;
+  max-width: 200px;
+  width: 90%;
+}
+
+/* Informations de l'artiste (texte) */
 .infoartist {
   display: flex;
   flex-direction: column;
@@ -396,9 +424,162 @@ footer strong {
   padding: 5px;
 }
 
-#infoblock img {
-  border: 2px dashed white;
-  margin-top: 10px;
-  max-width: 200px;
-  width: 90%;
+/***** Bloc de droite (vidéos, dates de concert, etc) *****/
+/* Conteneur général */
+
+.column-container {
+  position: relative;
+  column-count: 3;
+  column-gap: 30px;
+  width: 75%;
+  margin: 0px;
+  height: 400px;
+  background-color: #7a2f00;
+  border-radius: 10px;
 }
+
+/*** Liste des dates ***/
+.location-block {
+  break-inside: avoid;
+  padding: 10px;
+  color: white;
+  font-family: var(--font-maintext);
+  height:auto;
+}
+/* Nom des villes de concert */
+.location-block h3 {
+  text-align: center;
+  font-size: 17px;
+  margin-block-end: 0.9em;
+}
+/* Liste des dates par ville */
+.dates-list {
+  list-style: none;
+  margin-block-start: 5px;
+
+}
+
+.dates-list li {
+  text-align: center;
+  font-size: 13px;
+}
+
+/* Affichage de la guitare */
+.guitar-img {
+  width: 350px;
+  position: absolute;
+  bottom:0px;
+  right: 165px;
+}
+
+/* Bonton retour page artiste*/
+
+.btn {
+  position: absolute;
+  right: 20px;
+  bottom: 40px;
+}
+
+.btn a {
+  padding: 10px 20px;
+  font-family: 'Baumans';
+  font-size: 14px;
+  color: rgb(185, 108, 20);
+  background-color: #faf2b9;
+  border-radius: 20px;
+  text-align: center;
+  text-decoration: none;
+}
+
+/*** Ticket et vidéo ***/
+.videoblock {
+width:300px; height:150px;
+position: relative;
+margin:15px;
+flex-shrink: 0;
+}
+
+.videoblock img, .videoblock iframe {
+  position: absolute;
+  top:0;left:0;
+}
+
+/* Image du ticket à survoler */
+.videoblock img {
+  right: 69%;
+  width:250px;
+  background-color: #7a2f00;
+}
+
+/* Affichage de la vidéo */
+.videoblock iframe {
+  z-index:3;
+  opacity: 0;
+  transition: 0.7s ease;
+}
+
+.videoblock:hover iframe {
+  opacity: 1;
+  transition: 0.5s ease;
+}
+
+
+
+/************************** Reponsive : version téléphone **************************/
+@media (orientation: portrait) {
+  /*** Page d'accueil et pages d'erreur ***/
+  /* Changement de fond pour une image verticale */
+  body#home,
+  body#error {
+    background-image: url(./phone-homebackground.png);
+    background-size: cover;
+  }
+
+  /* Changement du placement du texte */
+  #home div,
+  #error div {
+    max-width: 80%;
+    padding: 5px 40px;
+    font-weight: 460;
+  }
+  
+  /* Placement du footer sous le reste des textes de la page */
+  footer {
+    position: initial;
+  }
+
+  /*** Liste des artistes ***/
+  /* Placement des artistes les uns en-dessous des autres */
+  .artist,
+  .artist-content {
+    width: 100%;
+  }
+
+  /* Effet lumineux au clic sur un des artistes */
+  .artist:hover .artist-content {
+    filter: contrast(130%);
+    -webkit-box-shadow: -1px 1px 29px 33px rgba(252, 208, 194, 0.3);
+    box-shadow: -1px 1px 29px 33px rgba(252, 208, 194, 0.3);
+  }
+  
+  /* Décalage réduit au clic par rapport à la version PC */
+  .artist.switch-direction:hover .artist-content {
+    right: 2px;
+  }
+
+  /* Retrait de l'effet de flou */
+  .veil {
+    display: none !important;
+  }
+
+  /* Changement des effets au clic sur les liens principaux */
+  #home a:hover,
+  #error a:hover {
+    letter-spacing: initial;
+    filter: contrast(130%);
+  }
+}
+/************************** Fin de la version téléphone **************************/
+
+
+
