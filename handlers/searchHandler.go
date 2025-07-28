@@ -15,7 +15,7 @@ var NotFoundSearchRequest = template.Must(template.ParseFiles("templates/notfoun
 func SearchHandler(w http.ResponseWriter, r *http.Request) {
 	query := strings.ToLower(r.URL.Query().Get("query"))
 	allArtists := utils.GetArtists()
-	locations := filters.FilterByLocations(allArtists, []string{query})
+	locations := filters.FilterByLocations(allArtists, query)
 	if allArtists == nil {
 		return
 	}
