@@ -1,3 +1,22 @@
+// Fonction pour l'affichage de la valeur des sliders dans les filtres de recherche
+var slideryear = document.getElementById("filteryear");
+var resultyear = document.getElementById("selectedyear");
+resultyear.innerHTML = slideryear.value; // Display the default slider value
+
+// Update the current slider value (each time you drag the slider handle)
+slideryear.oninput = function() {
+  resultyear.innerHTML = this.value;
+}
+
+var slideralbum = document.getElementById("filteralbum");
+var resultalbum = document.getElementById("selectedalbum");
+resultalbum.innerHTML = slideralbum.value; // Display the default slider value
+
+// Update the current slider value (each time you drag the slider handle)
+slideralbum.oninput = function() {
+  resultalbum.innerHTML = this.value;
+}
+
 // Fonction pour l'affichage de la liste des artistes
 // S'assure que les tickets contenant les informations ne dépassent pas hors de l'écran à droite
 

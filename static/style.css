@@ -523,6 +523,58 @@ flex-shrink: 0;
   transition: 0.5s ease;
 }
 
+/************************** Filtres **************************/
+/* Apparence et placement du bouton des filtres */
+.filters #filtericon {
+  cursor: pointer;
+  appearance: none;
+  padding:0px 20px;
+  width: 60px;
+  height: 44px;
+  background: url('../static/filtericon.png');
+}
+
+.filters {
+  position: absolute;
+  right:350px;
+  top:15px;
+}
+
+/* Afficher / Masquer le menu des filtres */
+.filters #filtericon:checked + label {
+  height:auto;
+  padding:10px 20px;
+  transition: 0.2s linear;
+}
+
+/*** Apparence du menu des filtres ***/
+.filter-dropdown {
+  display: block;
+  background-color: var(--color-hometitle);
+  height:0px;
+  transition: 0.2s linear;
+  overflow: hidden;
+}
+
+.filter-dropdown h2 {
+  margin:0px;
+  margin-bottom: 10px;
+  font-family: var(--font-hometitle);
+  font-variant: small-caps;
+  color:var(--color-maintext);
+  font-size: 1.5em;
+}
+
+.filter-dropdown label {
+  font-family: var(--font-maintext);
+  display: block;
+  margin:5px;
+}
+
+.filter-dropdown .membernbr {
+  display: inline;
+}
+
 
 
 /************************** Reponsive : version téléphone **************************/
