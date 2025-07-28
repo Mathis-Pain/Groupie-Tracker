@@ -20,7 +20,6 @@ func InitRoutes() *http.ServeMux {
 
 	//Route List artists
 	mux.HandleFunc("/artistlist", handlers.ArtistListHandler)
-
 	// Route page artist
 	mux.HandleFunc("/artist/", handlers.ArtistHandler)
 	// Search barre

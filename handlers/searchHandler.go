@@ -10,7 +10,6 @@ import (
 
 func SearchHandler(w http.ResponseWriter, r *http.Request) {
 	query := strings.ToLower(r.URL.Query().Get("query"))
-	fmt.Print(query)
 	artists := utils.GetArtists()
 	for _, artist := range artists {
 		if strings.ToLower(artist.Name) == query {
