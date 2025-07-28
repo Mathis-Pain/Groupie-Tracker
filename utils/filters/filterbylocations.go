@@ -3,10 +3,11 @@ package filters
 import (
 	"groupie-tracker/utils"
 	"strings"
+	"sync"
 	"unicode"
 )
 
-// Fonction pour ne garder que les groupes ayant des concerts dans l'une des villes, pays ou états (USA, Canada, Australie) demandées
+// Fonction pour ne garder que les groupes ayant des concerts dans l'une des villes, pays ou états (USA, Canada, Australie) demandés
 func FilterByLocations(artists []utils.Artist, request []string) []utils.Artist {
 	citystate := CityAndState()
 
@@ -27,22 +28,28 @@ func FilterByLocations(artists []utils.Artist, request []string) []utils.Artist 
 		}
 	}
 
-	// Met la requête et la liste des viles entièrement en minuscules pour éviter les erreurs dans la recherche
-	for i := 0; i < len(request); i++ {
-		for _, s := range request[i] {
-			s = unicode.ToLower(s)
+	var wg sync.WaitGroup
+	wg.Add(2)
+	// Met la requête et la liste des villes entièrement en minuscules pour éviter les erreurs dans la recherche
+	go func() {
+		for i := 0; i < len(request); i++ {
+			for _, s := range request[i] {
+				s = unicode.ToLower(s)
+			}
 		}
-	}
-
-	for i := 0; i < len(locations); i++ {
-		for _, s := range locations[i].Location {
-			s = unicode.ToLower(s)
+	}()
+	go func() {
+		for i := 0; i < len(locations); i++ {
+			for _, s := range locations[i].Location {
+				s = unicode.ToLower(s)
+			}
 		}
-	}
+	}()
+	wg.Wait()
 
 	var filteredList []utils.Artist
 
-	// Vérifie pour chaque artiste s'il donne un concert dans l'un des lieu demandé
+	// Vérifie pour chaque artiste s'il donne un concert dans l'un des lieux demandés
 	// Deux boucles car les emplacements de concerts ne sont pas enregistrés dans la même struct que les informations des artistes et qu'on a besoin des deux ID
 	for _, current := range artists {
 		for _, places := range locations {
