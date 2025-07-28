@@ -469,7 +469,26 @@ footer strong {
   width: 350px;
   position: absolute;
   bottom:0px;
-  right: 300px;
+  right: 165px;
+}
+
+/* Bonton retour page artiste*/
+
+.btn {
+  position: absolute;
+  right: 20px;
+  bottom: 40px;
+}
+
+.btn a {
+  padding: 10px 20px;
+  font-family: 'Baumans';
+  font-size: 14px;
+  color: rgb(185, 108, 20);
+  background-color: #faf2b9;
+  border-radius: 20px;
+  text-align: center;
+  text-decoration: none;
 }
 
 /*** Ticket et vidéo ***/

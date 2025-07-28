@@ -8,10 +8,23 @@
     <title>Groupie-tracker</title>
 
     <style>
-      @import url("https://fonts.googleapis.com/css2?family=Baumans&family=Fascinate+Inline&display=swap");
+  @import url('https://fonts.googleapis.com/css2?family=Baumans&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Zen+Tokyo+Zoo&display=swap');
     </style>
   </head>
   <body id="artist">
+    <header role="banner" class="header">
+      <a href="/">Accueil</a>
+      <h1>Groupie Tracker</h1>
+        <form class="searchbar" action="/search" method="GET">
+          <input
+            type="text"
+            class="search"
+            name="query"
+            placeholder="Recherche"
+          />
+          <input type="submit" class="submit" />
+        </form>
+    </header>
     <div class="artist-container">
       <div id="infoblock">
       <img src="{{.Artist.Image}}"/>
@@ -37,7 +50,9 @@
       </div>
       {{end}}
       <img src="../static/guitar.png" class="guitar-img">
+      <div class="btn"><a href="/artistlist">Liste des artistes</a></div>
       </div>
     </div>
+    
   </body>
 </html>
