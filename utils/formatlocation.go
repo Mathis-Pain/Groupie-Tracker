@@ -7,27 +7,15 @@ import (
 
 // Fonction qui remplace les '_' par des espaces et les '-' par des ',' des noms de lieux
 func FormatLocations(loc string) string {
-	var format []rune
 	var result []rune
 	if loc == "" {
 		return ""
 	}
 
-	for _, char := range loc {
-		if char == '_' {
-			format = append(format, ' ')
-			continue
-		}
-		if char == '-' {
-			format = append(format, ',')
-			format = append(format, ' ')
-			continue
-		} else {
-			format = append(format, char)
-		}
-	}
+	loc = strings.ReplaceAll(loc, "_", " ")
+	loc = strings.ReplaceAll(loc, "-", ", ")
 
-	words := strings.Split(string(format), " ")
+	words := strings.Split(string(loc), " ")
 	for j, word := range words {
 		for i, char := range word {
 			if j == len(words)-1 {
