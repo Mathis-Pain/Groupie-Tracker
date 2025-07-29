@@ -14,37 +14,20 @@ var artistHtml = template.Must(template.ParseFiles("templates/artist.html"))
 
 func ArtistHandler(w http.ResponseWriter, r *http.Request) {
 	//Créations des variables pour l'url
-	var path string
-	var parts []string
-	var artists []utils.Artist
-
-	// Variable pour les processus asynchrones
-	var wg sync.WaitGroup
-
-	// Lance en parallèle l'analyse de l'url et la construction de la liste des artistes
-	wg.Add(2)
-	go func() {
-		defer wg.Done()
-		path = strings.Trim(r.URL.Path, "/") // retire les "/" au début/fin
-		parts = strings.Split(path, "/")
-		// Vérification de la validité de l'url
-		if len(parts) != 2 || parts[0] != "artist" {
-			http.NotFound(w, r)
-			return
-		}
-	}()
-	go func() {
-		defer wg.Done()
-		artists = utils.GetArtists()
-	}()
-	wg.Wait()
+	path := strings.Trim(r.URL.Path, "/") // retire les "/" au début/fin
+	parts := strings.Split(path, "/")
+	// Vérification de la validité de l'url
+	if len(parts) != 2 || parts[0] != "artist" {
+		http.NotFound(w, r)
+		return
+	}
 
 	// Vérifie que l'artiste existe dans la liste ou que l'ID est valide
 	id, err := strconv.Atoi(parts[1])
 	if err != nil || id < 1 {
 		http.Error(w, "Invalid ID", http.StatusBadRequest)
 		return
-	} else if id > len(artists) {
+	} else if id > len(utils.FullArtistList) {
 		http.Error(w, "Artist not found", http.StatusNotFound)
 		return
 	}
@@ -53,6 +36,7 @@ func ArtistHandler(w http.ResponseWriter, r *http.Request) {
 	var datesLoc []utils.AdaptedDateLoc
 	var artist utils.Artist
 	var video string
+	var wg sync.WaitGroup
 
 	// Lance en parallèle la création de la liste des dates de concert, la récupération de l'artiste à afficher et l'url de la vidéo
 	wg.Add(3)
@@ -62,7 +46,7 @@ func ArtistHandler(w http.ResponseWriter, r *http.Request) {
 	}()
 	go func() {
 		defer wg.Done()
-		artist = artists[id-1]
+		artist = utils.FullArtistList[id-1]
 	}()
 	go func() {
 		defer wg.Done()

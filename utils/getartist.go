@@ -13,6 +13,8 @@ type Artist struct {
 	FirstAlbum   string   `json:"firstAlbum"`
 }
 
+var FullArtistList = GetArtists()
+
 func GetArtists() []Artist {
 	jsonURL := "https://groupietrackers.herokuapp.com/api/artists"
 
