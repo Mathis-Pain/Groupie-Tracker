@@ -13,32 +13,41 @@ import (
 var artistHtml = template.Must(template.ParseFiles("templates/artist.html"))
 
 func ArtistHandler(w http.ResponseWriter, r *http.Request) {
-	//Créations des variables pour l'url
+
 	path := strings.Trim(r.URL.Path, "/") // retire les "/" au début/fin
 	parts := strings.Split(path, "/")
-	// Vérification de la validité de l'url
+
+	// Vérification de la validité de l'URL AVANT de lancer des goroutines
 	if len(parts) != 2 || parts[0] != "artist" {
-		http.NotFound(w, r)
+		utils.NotFoundHandler(w)
 		return
 	}
 
-	// Vérifie que l'artiste existe dans la liste ou que l'ID est valide
+	// Récupération de l'ID
 	id, err := strconv.Atoi(parts[1])
 	if err != nil || id < 1 {
-		http.Error(w, "Invalid ID", http.StatusBadRequest)
-		return
-	} else if id > len(utils.FullArtistList) {
-		http.Error(w, "Artist not found", http.StatusNotFound)
+		utils.NotFoundHandler(w)
 		return
 	}
 
-	// Création des variables pour extraire les informations de la page HTML
-	var datesLoc []utils.AdaptedDateLoc
-	var artist utils.Artist
-	var video string
-	var wg sync.WaitGroup
+	// Chargement des artistes
+	artists := utils.GetArtists()
 
-	// Lance en parallèle la création de la liste des dates de concert, la récupération de l'artiste à afficher et l'url de la vidéo
+	// Vérifie que l'artiste existe
+	if id > len(artists) {
+		utils.NotFoundHandler(w)
+		return
+	}
+
+	// Variables pour les goroutines
+	var (
+		wg       sync.WaitGroup
+		datesLoc []utils.AdaptedDateLoc
+		artist   utils.Artist
+		video    string
+	)
+
+	// Lancer les traitements en parallèle
 	wg.Add(3)
 	go func() {
 		defer wg.Done()
@@ -54,7 +63,7 @@ func ArtistHandler(w http.ResponseWriter, r *http.Request) {
 	}()
 	wg.Wait()
 
-	// Création de la structure à envoyer à la page html pour afficher les informations de l'artiste
+	// Données pour le template
 	data := struct {
 		DatesLoc []utils.AdaptedDateLoc
 		Artist   utils.Artist
@@ -65,9 +74,9 @@ func ArtistHandler(w http.ResponseWriter, r *http.Request) {
 		Video:    video,
 	}
 
-	err = artistHtml.Execute(w, data)
-	if err != nil {
-		//http.Error(w, "Template error", http.StatusInternalServerError)
+	// Affichage
+	if err := artistHtml.Execute(w, data); err != nil {
+		utils.InternalServError(w)
 		log.Print("template error :", err)
 	}
 }
