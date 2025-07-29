@@ -8,7 +8,7 @@ func FilterByMembers(artists []utils.Artist, request []int) []utils.Artist {
 
 	for _, current := range artists {
 		for i := 0; i < len(request); i++ {
-			if len(current.Members) == request[i] {
+			if len(current.Members) == request[i] || request[i] == 9 && len(current.Members) >= request[i] {
 				filteredList = append(filteredList, current)
 			}
 		}
