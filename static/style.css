@@ -43,11 +43,11 @@ body#error {
 }
 
 /* Page liste des artistes et pages artistes */
-body#artistlist, body#artist {
+body#artistlist,
+body#artist {
   background-image: url(./artistListBackground.png);
   padding-top: 60px;
 }
-
 
 /************************** Format de la page d'accueil et des erreurs **************************/
 /* Titre ou nom de l'erreur */
@@ -155,8 +155,6 @@ footer strong {
   color: var(--color-hometitle);
 }
 
-
-
 /************************** Affichage de la liste des artistes **************************/
 /* Spécificité de la version ordinateur */
 @media (orientation: landscape) {
@@ -224,11 +222,11 @@ footer strong {
 
 /*** Informations à l'intérieur du ticket ***/
 .ticket-information {
-  opacity:0;
+  opacity: 0;
   color: var(--color-linktext);
   font-family: var(--font-maintext);
   max-width: 250px;
-  padding:5px 25px;
+  padding: 5px 25px;
   transition: inherit;
 }
 
@@ -241,7 +239,7 @@ footer strong {
 }
 
 .artist:hover .ticket-information {
-  opacity:1;
+  opacity: 1;
   transition: inherit;
 }
 
@@ -262,9 +260,9 @@ footer strong {
 
 /* Placement spécial pour la date de création du premier album */
 .champ#firstAlbum span {
-  position:absolute;
-  right:230px;
-  width:80px;
+  position: absolute;
+  right: 230px;
+  width: 80px;
   text-align: center;
   text-indent: 9px;
 }
@@ -319,7 +317,8 @@ footer strong {
   font-size: 1.3em;
   font-family: var(--font-maintext);
   text-decoration: none;
-  top:25px;left:15px;
+  top: 25px;
+  left: 15px;
   padding-bottom: 5px;
   border-bottom: 2px dashed #42301d;
   transition: all 0.3s ease-in-out;
@@ -336,7 +335,8 @@ footer strong {
 /* Placement */
 .header .searchbar {
   position: absolute;
-  right:30px;top:12px;
+  right: 30px;
+  top: 12px;
   display: inline-flex;
   align-items: center;
 }
@@ -356,7 +356,7 @@ header .searchbar .search {
 }
 
 .header .searchbar .search::placeholder {
-  color:var(--color-hometitle);
+  color: var(--color-hometitle);
 }
 
 /* Aspect de la zone de texte lorsqu'elle est active */
@@ -398,7 +398,7 @@ header .searchbar .search {
 #infoblock {
   width: 25%;
   min-height: 400px;
-  max-height:550px;
+  max-height: 550px;
   margin: 25px;
   background-color: #cc4e00;
   border-radius: 10px;
@@ -447,7 +447,7 @@ header .searchbar .search {
   padding: 10px;
   color: white;
   font-family: var(--font-maintext);
-  height:auto;
+  height: auto;
 }
 /* Nom des villes de concert */
 .location-block h3 {
@@ -459,7 +459,6 @@ header .searchbar .search {
 .dates-list {
   list-style: none;
   margin-block-start: 5px;
-
 }
 
 .dates-list li {
@@ -471,7 +470,7 @@ header .searchbar .search {
 .guitar-img {
   width: 350px;
   position: absolute;
-  bottom:0px;
+  bottom: 0px;
   right: 165px;
 }
 
@@ -485,7 +484,7 @@ header .searchbar .search {
 
 .btn a {
   padding: 10px 20px;
-  font-family: 'Baumans';
+  font-family: "Baumans";
   font-size: 14px;
   color: rgb(185, 108, 20);
   background-color: #faf2b9;
@@ -496,27 +495,30 @@ header .searchbar .search {
 
 /*** Ticket et vidéo ***/
 .videoblock {
-width:300px; height:150px;
-position: relative;
-margin:15px;
-flex-shrink: 0;
+  width: 300px;
+  height: 150px;
+  position: relative;
+  margin: 15px;
+  flex-shrink: 0;
 }
 
-.videoblock img, .videoblock iframe {
+.videoblock img,
+.videoblock iframe {
   position: absolute;
-  top:0;left:0;
+  top: 0;
+  left: 0;
 }
 
 /* Image du ticket à survoler */
 .videoblock img {
   right: 69%;
-  width:250px;
+  width: 250px;
   background-color: #7a2f00;
 }
 
 /* Affichage de la vidéo */
 .videoblock iframe {
-  z-index:3;
+  z-index: 3;
   opacity: 0;
   transition: 0.7s ease;
 }
@@ -524,6 +526,34 @@ flex-shrink: 0;
 .videoblock:hover iframe {
   opacity: 1;
   transition: 0.5s ease;
+}
+
+/************************** Affichage notfoundsearchrequest **************************/
+body#notfoundsearchrequest {
+  background-image: url(./artistListBackground.png);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  margin: 0;
+  padding: 0;
+}
+.csslien {
+  z-index: 2;
+  padding: 10px 20px;
+  text-align: center;
+  background-color: var(--color-linkback);
+  border-radius: 5px;
+  text-decoration: none;
+  color: var(--color-linktext);
+  transition: 0.4s;
+  font-size: 1.2em;
+}
+.csslien:hover {
+  letter-spacing: 5px;
+  transition: 0.4s;
+  box-shadow: -4px 2px 2px #faf2b9b0;
 }
 
 /************************** Filtres **************************/
@@ -682,7 +712,7 @@ flex-shrink: 0;
     padding: 5px 40px;
     font-weight: 460;
   }
-  
+
   /* Placement du footer sous le reste des textes de la page */
   footer {
     position: initial;
@@ -701,7 +731,7 @@ flex-shrink: 0;
     -webkit-box-shadow: -1px 1px 29px 33px rgba(252, 208, 194, 0.3);
     box-shadow: -1px 1px 29px 33px rgba(252, 208, 194, 0.3);
   }
-  
+
   /* Décalage réduit au clic par rapport à la version PC */
   .artist.switch-direction:hover .artist-content {
     right: 2px;
@@ -720,6 +750,3 @@ flex-shrink: 0;
   }
 }
 /************************** Fin de la version téléphone **************************/
-
-
-
