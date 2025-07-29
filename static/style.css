@@ -41,6 +41,38 @@ body#error {
   margin: 0;
   padding: 0;
 }
+:root {
+  --color-hometitle: #b16222;
+  --color-linktext: #faf2b9;
+  --vitesse: 0.1s; /* Intervalle entre chaque lettre */
+  --lettres-total: 32; /* Nombre total de lettres/spans */
+}
+
+/* Effet de vague sur la page d'acceuil */
+.lettre {
+  display: inline-block;
+  animation: couleur calc(var(--lettres-total) * var(--vitesse)) linear infinite;
+  animation-fill-mode: both;
+}
+
+@keyframes couleur {
+  0%,
+  82% {
+    color: var(--color-hometitle);
+  }
+  85%,
+  95% {
+    color: var(--color-linktext);
+  }
+  98%,
+  100% {
+    color: var(--color-hometitle);
+  }
+}
+/* Déclenchement progressif automatique pour chaque lettre */
+.lettre:nth-child(n) {
+  animation-delay: calc((var(--vitesse)) * (var(--i)));
+}
 
 /* Page liste des artistes et pages artistes */
 body#artistlist,
