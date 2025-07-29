@@ -13,6 +13,7 @@ import (
 var artistHtml = template.Must(template.ParseFiles("templates/artist.html"))
 
 func ArtistHandler(w http.ResponseWriter, r *http.Request) {
+
 	path := strings.Trim(r.URL.Path, "/") // retire les "/" au début/fin
 	parts := strings.Split(path, "/")
 
@@ -54,7 +55,7 @@ func ArtistHandler(w http.ResponseWriter, r *http.Request) {
 	}()
 	go func() {
 		defer wg.Done()
-		artist = artists[id-1]
+		artist = utils.FullArtistList[id-1]
 	}()
 	go func() {
 		defer wg.Done()

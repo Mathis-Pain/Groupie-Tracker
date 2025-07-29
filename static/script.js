@@ -1,6 +1,49 @@
-// Fonction pour l'affichage de la liste des artistes
-// S'assure que les tickets contenant les informations ne dépassent pas hors de l'écran à droite
+// ---------------------- Fonction pour la gestion des range dans la liste des filtres
+// ---------- Création des variables pour influencer plus facilement les éléments
+// Sliders
+var slideryear = document.getElementById("filteryear");
+var slideralbum = document.getElementById("filteralbum");
 
+// Span contenant l'année
+var resultyear = document.getElementById("selectedyear");
+var resultalbum = document.getElementById("selectedalbum");
+
+
+// -------------- Affichage de l'année à droite des range
+// Valeur par défaut au chargement de la page
+resultyear.innerHTML = slideryear.value; 
+resultalbum.innerHTML = slideralbum.value;
+
+// Mise à jour de la valeur à chaque action sur les sliders
+slideryear.oninput = function() {
+  resultyear.innerHTML = this.value;
+}
+
+slideralbum.oninput = function() {
+  resultalbum.innerHTML = this.value;
+}
+
+// ------------- Modification de l'apparence de la barre à chaque mouvement du slider
+slideryear.addEventListener("input", (event) => {  
+  const tempyearValue = event.target.value;
+  // Calcule le pourcentage correspondant à l'année sélectionnée pour placer correctement la couleur
+  const progress = (tempyearValue - slideryear.min) / (slideryear.max - slideryear.min) * 100;
+  // Place la couleur
+  slideryear.style.background = `linear-gradient(to right,  #7a2f00 ${progress}%, #daad6a ${progress}%)`;
+});
+
+slideralbum.addEventListener("input", (event) => {  
+  const tempalbumslideralbumValue = event.target.value;
+
+  const progress = (tempalbumslideralbumValue - slideralbum.min) / (slideralbum.max - slideralbum.min) * 100;
+
+  slideralbum.style.background = `linear-gradient(to right,  #7a2f00 ${progress}%, #daad6a ${progress}%)`;
+});
+
+
+
+// ---------------------- Fonction pour l'affichage de la liste des artistes
+// S'assure que les tickets contenant les informations ne dépassent pas hors de l'écran à droite
 document.addEventListener('DOMContentLoaded', () => {
     // Récupère la liste des artistes dans des variables pour pouvoir agit dessus
     const container = document.getElementById('artistcontainer');

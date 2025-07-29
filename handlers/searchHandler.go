@@ -15,15 +15,15 @@ var NotFoundSearchRequest = template.Must(template.ParseFiles("templates/notfoun
 func SearchHandler(w http.ResponseWriter, r *http.Request) {
 	// Récupère ce qu'il y a dans l'url apres "query"
 	query := strings.ToLower(r.URL.Query().Get("query"))
-	allArtists := utils.GetArtists()
-	locations := filters.FilterByLocations(allArtists, query)
-	if allArtists == nil {
+	locations := filters.FilterByLocations(utils.FullArtistList, query)
+	if utils.FullArtistList == nil {
 		return
 	}
 
 	var filteredArtists []utils.Artist
-	// Ajoute les artistes en fonction de ce qui est trouvé dans la searchbarre
-	for _, artist := range allArtists {
+
+	for _, artist := range utils.FullArtistList {
+
 		if strings.Contains(strings.ToLower(artist.Name), query) {
 			filteredArtists = append(filteredArtists, artist)
 		} else if strings.Contains(strings.ToLower(artist.FirstAlbum), query) {
