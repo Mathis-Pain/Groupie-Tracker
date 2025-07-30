@@ -51,7 +51,7 @@ func ArtistHandler(w http.ResponseWriter, r *http.Request) {
 	wg.Add(3)
 	go func() {
 		defer wg.Done()
-		datesLoc = utils.GetDateLocations(id)
+		datesLoc = utils.GetDateLocations(id, 0)
 	}()
 	go func() {
 		defer wg.Done()

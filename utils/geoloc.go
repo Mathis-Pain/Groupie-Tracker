@@ -34,6 +34,8 @@ func ExtractCoordinates(place string) (LatLong, bool) {
 	encodedAddress := url.QueryEscape(place)
 	requestURL := fmt.Sprintf("https://eu1.locationiq.com/v1/search.php?key=%s&q=%s&format=json", APIKey, encodedAddress)
 
+	maxBytes := 100 * 1024
+
 	// Gestion des erreurs dans la requête
 	resp, err := http.Get(requestURL)
 	if err != nil {
@@ -42,7 +44,8 @@ func ExtractCoordinates(place string) (LatLong, bool) {
 	}
 	defer resp.Body.Close()
 
-	content, err := io.ReadAll(resp.Body)
+	limitedBody := io.LimitReader(resp.Body, int64(maxBytes))
+	content, err := io.ReadAll(limitedBody)
 	if err != nil {
 		log.Print("error reading LocationIQ geocoding response body: ", err)
 		return LatLong{}, false
