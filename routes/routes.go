@@ -25,9 +25,9 @@ func InitRoutes() *http.ServeMux {
 
 	mux.HandleFunc("/search", middleware.OnlyGET(handlers.SearchHandler))
 
-	mux.HandleFunc("/artistlist/filter", handlers.FilterHandlers)
+	mux.HandleFunc("/artistlist/filter", middleware.OnlyGET(handlers.FilterHandlers))
 
-	mux.HandleFunc("/suggest", handlers.SuggestHandler)
+	mux.HandleFunc("/suggest", middleware.OnlyGET(handlers.SuggestHandler))
 
 	fs := http.FileServer(http.Dir("static"))
 	mux.Handle("/static/", http.StripPrefix("/static/", fs))
