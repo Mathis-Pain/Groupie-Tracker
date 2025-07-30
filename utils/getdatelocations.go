@@ -14,9 +14,10 @@ type DatesLoc struct {
 
 // struct pour obtenir les deux information indépendemment pour les traiter
 type AdaptedDateLoc struct {
-	ID       int
-	Location string
-	Dates    []string
+	ID          int
+	Location    string
+	Dates       []string
+	Coordinates Coordinates
 }
 
 // fonction qui récupère les données pour un id donné
@@ -35,9 +36,10 @@ func GetDateLocations(id int) []AdaptedDateLoc {
 	//Récupérer des données qui nous intéresse en parcourant les données brutes
 	for location, dates := range DatesLocationBrut.DatesLocations {
 		adapted = append(adapted, AdaptedDateLoc{
-			ID:       DatesLocationBrut.ID,
-			Location: FormatLocations(location),
-			Dates:    dates,
+			ID:          DatesLocationBrut.ID,
+			Location:    FormatLocations(location),
+			Dates:       dates,
+			Coordinates: GetCoordinates(location),
 		})
 	}
 	//S'assurer que les lieux sont triés par ordre alphabétique

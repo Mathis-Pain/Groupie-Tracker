@@ -31,7 +31,7 @@ func ArtistHandler(w http.ResponseWriter, r *http.Request) {
 	}
 
 	// Chargement des artistes
-	artists := utils.GetArtists()
+	artists := utils.FullArtistList
 
 	// Vérifie que l'artiste existe
 	if id > len(artists) {
