@@ -374,14 +374,18 @@ footer strong {
 }
 
 /* Aspect de la zone de texte */
-.header .searchbar .search {
+.header .searchbar .search,
+.filter-dropdown input[type="text"] {
   z-index: 6;
   background-color: rgba(255, 255, 255, 0.1);
+  border-radius: 5px 0px 0px 5px;
+}
+
+header .searchbar .search {
   padding: 12px 20px;
-  font-size: 1.1em;
   width: 100%;
   max-width: 400px;
-  border-radius: 5px 0px 0px 5px;
+  font-size: 1.1em;
 }
 
 .header .searchbar .search::placeholder {
@@ -389,7 +393,8 @@ footer strong {
 }
 
 /* Aspect de la zone de texte lorsqu'elle est active */
-.header .searchbar .search:focus {
+.header .searchbar .search:focus,
+.filter-dropdown input[type="text"]:focus {
   background-color: var(--color-linkback);
   color: var(--color-linktext);
   transition: background-color 0.3s ease;
@@ -557,6 +562,20 @@ footer strong {
   transition: 0.5s ease;
 }
 
+/*** Carte des concerts ***/
+#map {
+  width:900px; 
+  max-width:100%;
+  height:600px;
+  margin:auto;
+}
+
+/* Aspect de l'infobulle au clic sur le marqueur */
+.maplibregl-popup-content {
+  font-family: var(--font-maintext);
+  color:var(--color-linkback);
+}
+
 /************************** Affichage notfoundsearchrequest **************************/
 body#notfoundsearchrequest {
   background-image: url(./artistListBackground.png);
@@ -583,6 +602,145 @@ body#notfoundsearchrequest {
   letter-spacing: 5px;
   transition: 0.4s;
   box-shadow: -4px 2px 2px #faf2b9b0;
+}
+
+/************************** Filtres **************************/
+/* Apparence et placement du bouton des filtres */
+.filters #filtericon {
+  cursor: pointer;
+  appearance: none;
+  width: 45px;
+  height: 40px;
+  background-image: url("../static/filtericon.png");
+  background-size: cover;
+  filter: brightness(0) saturate(100%) invert(82%) sepia(60%) saturate(485%)
+    hue-rotate(324deg) brightness(90%) contrast(88%);
+}
+
+.filters {
+  position: absolute;
+  right: 250px;
+  top: 13px;
+}
+
+/* Afficher / Masquer le menu des filtres */
+.filters #filtericon:checked + label {
+  height: auto;
+  padding: 10px 20px;
+  transition: 0.2s linear;
+}
+
+/*** Apparence du menu des filtres ***/
+.filter-dropdown {
+  display: block;
+  background-color: var(--color-hometitle);
+  height: 0px;
+  transition: 0.2s linear;
+  overflow: hidden;
+}
+
+.filter-dropdown h2 {
+  margin: 0px;
+  margin-bottom: 10px;
+  font-family: var(--font-hometitle);
+  font-variant: small-caps;
+  color: var(--color-maintext);
+  font-size: 1.5em;
+}
+
+.filter-dropdown label {
+  font-family: var(--font-maintext);
+  display: block;
+  margin: 10px;
+  padding-top: 10px;
+  border-top: 2px dashed var(--color-linkback);
+}
+
+/* Lieux de concert */
+.filter-dropdown input[type="text"] {
+  padding: 5px;
+  width: 80%;
+  font-size: 1.05em;
+}
+
+.filter-dropdown input[type="text"]::placeholder {
+  color: #7a2f00;
+}
+
+/* Dates */
+.filter-dropdown input[type="range"] {
+  appearance: none;
+  background: linear-gradient(to right, #7a2f00 0%, #daad6a 1%);
+  height: 7px;
+  border-radius: 10px;
+  width: 60%;
+}
+
+.filter-dropdown input[type="range"]::-webkit-slider-thumb {
+  appearance: none;
+  width: 17px;
+  height: 17px;
+  border-radius: 100%;
+  background-color: #7a2f00;
+  border: 4px double var(--color-maintext);
+}
+
+.filter-dropdown span {
+  display: inline-block;
+  font-family: var(--font-maintext);
+  color: #7a2f00;
+  font-weight: bold;
+  margin-left: 5px;
+}
+
+/* Nombre de membres */
+.filter-dropdown .membernbr {
+  display: inline;
+  border-top: initial;
+}
+
+.filter-dropdown input[type="checkbox"] {
+  appearance: none;
+  background-color: #daad6a;
+  border: 2px double #7a2f00;
+  height: 20px;
+  width: 20px;
+  border-radius: 2px;
+}
+
+.filter-dropdown input[type="checkbox"]:hover {
+  background-color: #faf2b9;
+}
+
+.filter-dropdown input[type="checkbox"]:checked {
+  background-color: #b16222;
+}
+
+.filter-dropdown input[type="checkbox"]::after {
+  content: "\2714";
+  color: transparent;
+  position: relative;
+  bottom: 1px;
+  left: 1px;
+}
+
+.filter-dropdown input[type="checkbox"]:checked::after {
+  color: white;
+}
+
+/* Bouton valider */
+.filter-dropdown input[type="submit"] {
+  display: block;
+  margin: auto;
+  margin-top: 20px;
+  background-color: #daad6a;
+  border: 2px double #7a2f00;
+  border-radius: 5px;
+}
+
+.filter-dropdown input[type="submit"]:hover {
+  background-color: #faf2b9;
+  cursor: pointer;
 }
 
 /************************** Reponsive : version téléphone **************************/
@@ -640,3 +798,35 @@ body#notfoundsearchrequest {
   }
 }
 /************************** Fin de la version téléphone **************************/
+/************************** Test search barre **************************/
+
+.suggestions {
+  position: absolute;
+  top: 100%; /* juste sous la barre */
+  left: 0;
+  margin: auto; /* centre horizontalement */
+  max-width: 280px;
+  background: var(--color-linkback);
+  border: 1px solid #ccc;
+  border-radius: 8px; /* coins arrondis partout */
+  max-height: 200px;
+  overflow-y: auto;
+  z-index: 100;
+  box-sizing: border-box;
+  width: 100%;
+}
+
+.suggestion-item {
+  padding: 8px;
+  cursor: pointer;
+  text-align: left;
+}
+
+.suggestion-item:hover {
+  background: var(--color-maintext);
+}
+
+.type-label {
+  font-size: 0.85em;
+  color: var(--color-linktext);
+}

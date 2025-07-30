@@ -9,22 +9,129 @@
     <title>Groupie-tracker</title>
 
     <style>
-  @import url('https://fonts.googleapis.com/css2?family=Baumans&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Zen+Tokyo+Zoo&display=swap');
+      @import url("https://fonts.googleapis.com/css2?family=Baumans&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Zen+Tokyo+Zoo&display=swap");
     </style>
   </head>
   <body id="artistlist">
     <header role="banner" class="header">
       <a href="/">Accueil</a>
       <h1>Groupie Tracker</h1>
-        <form class="searchbar" action="/search" method="GET">
+
+      <form class="filters" action="/artistlist/filter" method="GET">
+        <input type="checkbox" id="filtericon" for="dropdown" />
+        <label class="filter-dropdown" name="dropdown"
+          ><h2>Filtrer par...</h2>
+          <label for="location">Lieux de concert</label>
           <input
             type="text"
-            class="search"
-            name="query"
-            placeholder="Recherche"
+            name="location"
+            id="filterloc"
+            placeholder="Ville, pays, état, ..."
           />
-          <input type="submit" class="submit" />
-        </form>
+          <label for="year">Début de carrière</label>
+          <input
+            type="range"
+            min="1965"
+            max="2025"
+            value="1965"
+            name="creationyear"
+            id="filteryear"
+          />
+          <span id="selectedyear"></span>
+          <label for="album">Premier album</label>
+          <input
+            type="range"
+            min="1965"
+            max="2025"
+            value="1965"
+            name="firstalbum"
+            id="filteralbum"
+          />
+          <span id="selectedalbum"></span>
+          <label for="members">Nombre de membres</label>
+          <input type="checkbox" name="members" value="1" />
+          <label for="1" class="membernbr">1</label>
+          <input type="checkbox" name="members" value="2" />
+          <label for="2" class="membernbr">2</label>
+          <input type="checkbox" name="members" value="3" />
+          <label for="3" class="membernbr">3</label>
+          <input type="checkbox" name="members" value="4" />
+          <label for="4" class="membernbr">4</label><br />
+          <input type="checkbox" name="members" value="5" />
+          <label for="5" class="membernbr">5</label>
+          <input type="checkbox" name="members" value="6" />
+          <label for="6" class="membernbr">6</label>
+          <input type="checkbox" name="members" value="7" />
+          <label for="7" class="membernbr">7</label>
+          <input type="checkbox" name="members" value="8" />
+          <label for="8" class="membernbr">8</label>
+          <input type="submit" value="Appliquer les filtres" />
+        </label>
+      </form>
+
+      <form class="filters" action="/artistlist/filter" method="GET">
+        <input type="checkbox" id="filtericon" for="dropdown" />
+        <label class="filter-dropdown" name="dropdown"
+          ><h2>Filtrer par...</h2>
+          <label for="location">Lieux de concert</label>
+
+          <input
+            type="text"
+            name="location"
+            id="filterloc"
+            placeholder="Ville, pays, état, ..."
+          />
+          <label for="year">Début de carrière</label>
+          <input
+            type="range"
+            min="1965"
+            max="2025"
+            value="1965"
+            name="creationyear"
+            id="filteryear"
+          />
+          <span id="selectedyear"></span>
+          <label for="album">Premier album</label>
+          <input
+            type="range"
+            min="1965"
+            max="2025"
+            value="1965"
+            name="firstalbum"
+            id="filteralbum"
+          />
+          <span id="selectedalbum"></span>
+          <label for="members">Nombre de membres</label>
+          <input type="checkbox" name="members" value="1" />
+          <label for="1" class="membernbr">1</label>
+          <input type="checkbox" name="members" value="2" />
+          <label for="2" class="membernbr">2</label>
+          <input type="checkbox" name="members" value="3" />
+          <label for="3" class="membernbr">3</label>
+          <input type="checkbox" name="members" value="4" />
+          <label for="4" class="membernbr">4</label><br />
+          <input type="checkbox" name="members" value="5" />
+          <label for="5" class="membernbr">5</label>
+          <input type="checkbox" name="members" value="6" />
+          <label for="6" class="membernbr">6</label>
+          <input type="checkbox" name="members" value="7" />
+          <label for="7" class="membernbr">7</label>
+          <input type="checkbox" name="members" value="8" />
+          <label for="8" class="membernbr">8</label>
+          <input type="submit" value="Appliquer les filtres" />
+        </label>
+      </form>
+      <form class="searchbar" action="/search" method="GET">
+        <input
+          type="text"
+          class="search"
+          name="query"
+          placeholder="Recherche"
+          autocomplete="off"
+        />
+        <input type="submit" class="submit" />
+        <div id="suggestions" class="suggestions"></div>
+      </form>
     </header>
 
     <div id="artistcontainer">
@@ -33,15 +140,11 @@
       <a href="/artist/{{.ID}}" class="artist">
         <div class="artist-content">
           <div class="ticket-information">
-            <pre
-              class="champ"
-              id="name"
-            ><strong>{{.Name}}</strong></pre>
+            <pre class="champ" id="name"><strong>{{.Name}}</strong></pre>
             <pre class="champ" id="creationDate">
 <strong>Début de carrière :</strong> {{.CreationDate}}</pre>
             <pre class="champ" id="firstAlbum">
 <strong>Premier album :</strong> <span>{{.FirstAlbum}}</span></pre>
-
           </div>
           <img class="champ image" src="{{.Image}}" />
         </div>

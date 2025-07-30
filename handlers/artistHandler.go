@@ -13,6 +13,7 @@ import (
 var artistHtml = template.Must(template.ParseFiles("templates/artist.html"))
 
 func ArtistHandler(w http.ResponseWriter, r *http.Request) {
+
 	path := strings.Trim(r.URL.Path, "/") // retire les "/" au début/fin
 	parts := strings.Split(path, "/")
 
@@ -30,7 +31,7 @@ func ArtistHandler(w http.ResponseWriter, r *http.Request) {
 	}
 
 	// Chargement des artistes
-	artists := utils.GetArtists()
+	artists := utils.FullArtistList
 
 	// Vérifie que l'artiste existe
 	if id > len(artists) {
@@ -54,7 +55,7 @@ func ArtistHandler(w http.ResponseWriter, r *http.Request) {
 	}()
 	go func() {
 		defer wg.Done()
-		artist = artists[id-1]
+		artist = utils.FullArtistList[id-1]
 	}()
 	go func() {
 		defer wg.Done()
@@ -67,10 +68,12 @@ func ArtistHandler(w http.ResponseWriter, r *http.Request) {
 		DatesLoc []utils.AdaptedDateLoc
 		Artist   utils.Artist
 		Video    string
+		Key      string
 	}{
 		DatesLoc: datesLoc,
 		Artist:   artist,
 		Video:    video,
+		Key:      utils.APIKey,
 	}
 
 	// Affichage

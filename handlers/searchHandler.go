@@ -13,19 +13,21 @@ import (
 var NotFoundSearchRequest = template.Must(template.ParseFiles("templates/notfoundsearchrequest.html"))
 
 func SearchHandler(w http.ResponseWriter, r *http.Request) {
+	// Récupère ce qu'il y a dans l'url apres "query"
 	query := strings.ToLower(r.URL.Query().Get("query"))
 	if len(query) > 200 {
 		http.Error(w, "Recherche trop longue", http.StatusRequestEntityTooLarge)
 	}
-	allArtists := utils.GetArtists()
-	locations := filters.FilterByLocations(allArtists, query)
-	if allArtists == nil {
+
+	locations := filters.FilterByLocations(utils.FullArtistList, query)
+	if utils.FullArtistList == nil {
 		return
 	}
 
 	var filteredArtists []utils.Artist
 
-	for _, artist := range allArtists {
+	for _, artist := range utils.FullArtistList {
+
 		if strings.Contains(strings.ToLower(artist.Name), query) {
 			filteredArtists = append(filteredArtists, artist)
 		} else if strings.Contains(strings.ToLower(artist.FirstAlbum), query) {
@@ -36,7 +38,7 @@ func SearchHandler(w http.ResponseWriter, r *http.Request) {
 			for _, member := range artist.Members {
 				if strings.Contains(strings.ToLower(member), query) {
 					filteredArtists = append(filteredArtists, artist)
-					break // On ajoute l'artiste une seule fois
+					break
 				}
 			}
 		}

@@ -10,14 +10,10 @@ import (
 var artistListHmtl = template.Must(template.ParseFiles("templates/artistlist.html"))
 
 func ArtistListHandler(w http.ResponseWriter, _ *http.Request) {
-	artists := utils.GetArtists()
-	if artists == nil {
-		return
-	}
 	data := struct {
 		Artists []utils.Artist
 	}{
-		Artists: artists,
+		Artists: utils.FullArtistList,
 	}
 	//handlers.artistListHandler(w, r)
 	err := artistListHmtl.Execute(w, data)

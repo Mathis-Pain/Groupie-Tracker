@@ -10,6 +10,12 @@
     <style>
   @import url('https://fonts.googleapis.com/css2?family=Baumans&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Zen+Tokyo+Zoo&display=swap');
     </style>
+    <!-- Intégration de la carte des concerts-->
+   <script src='https://tiles.locationiq.com/v3/libs/maplibre-gl/1.15.2/maplibre-gl.js'></script>
+        <link href='https://tiles.locationiq.com/v3/libs/maplibre-gl/1.15.2/maplibre-gl.css' rel='stylesheet' />
+        
+        <script src='https://tiles.locationiq.com/v3/js/liq-styles-ctrl-libre-gl.js?v=0.1.8'></script>
+        <link href='https://tiles.locationiq.com/v3/css/liq-styles-ctrl-libre-gl.css?v=0.1.8' rel="stylesheet" />
   </head>
   <body id="artist">
     <header role="banner" class="header">
@@ -53,6 +59,73 @@
       <div class="btn"><a href="/artistlist">Liste des artistes</a></div>
       </div>
     </div>
+
+    <!-- Partie carte des concerts -->
+    <div id="map"></div>
     
+
+    <script>
+            // Code pour l'affichage de la carte (code officiel de LocationIQ, le site d'où vient l'API de carte)
+            //Add your LocationIQ Maps Access Token here (not the API token!)
+            locationiq.key = '{{.Key}}';
+            //Define the map and configure the map's theme
+            var map = new maplibregl.Map({
+                container: 'map',
+                style: locationiq.getLayer("Streets"),
+                zoom: 1,
+                center: [0, 0]
+            });
+            
+            //Define layers you want to add to the layer controls; the first element will be the default layer
+            var layerStyles = {
+                "Streets": "streets/vector",
+                "Dark": "dark/vector",
+                "Light": "light/vector"
+            };
+            
+            map.addControl(new locationiqLayerControl({
+                key: locationiq.key,
+                layerStyles: layerStyles
+            }), 'top-left');
+
+            // Ajout des coordonées GPS pour les concerts
+            var concertData = [];
+            {{range .DatesLoc}}
+                  // Equivalent javascript du append, pour ajouter dans la liste des marqueurs le nom de l'endroit, la latitude et la longitude
+                    concertData.push({ 
+                        location: JSON.stringify("{{.Location}}"), 
+                        latitude: {{.Coordinates.Latitude}},
+                        longitude: {{.Coordinates.Longitude}},
+                    });
+            {{end}}
+
+            // Ajoute ensuite les marqueurs selon les données précédentes
+            concertData.forEach(function(concert) {
+                // Vérifie que les coordonées sont valides avant de créer un marqueur
+                if (concert.latitude !== 0 || concert.longitude !== 0) {
+                    // Place un marqueur
+                    var marker = new maplibregl.Marker()
+                        .setLngLat([concert.longitude, concert.latitude]) // Longitude - latitude
+                        .addTo(map);
+
+                    // Place une infobulle (popup) contenant le nom du lieu de concert
+                    var popup = new maplibregl.Popup({ offset: 25 })
+                        .setHTML('<h3>' + JSON.parse(concert.location) + '</h3>'); // Récupère le nom du lieu à afficher
+                    marker.setPopup(popup);
+                }
+            });
+
+            // Modifie le placement de la carte pour zoomer sur la zone des concerts
+            if (concertData.length > 0) {
+                var bounds = new maplibregl.LngLatBounds();
+                concertData.forEach(function(concert) {
+                    if (concert.latitude !== 0 || concert.longitude !== 0) {
+                        bounds.extend([concert.longitude, concert.latitude]);
+                    }
+                });
+                map.fitBounds(bounds, { padding: 50 });
+            }
+
+        </script>
   </body>
 </html>
