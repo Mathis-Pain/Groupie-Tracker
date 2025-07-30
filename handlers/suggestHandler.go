@@ -9,6 +9,11 @@ import (
 func SuggestHandler(w http.ResponseWriter, r *http.Request) {
 	query := strings.ToLower(r.URL.Query().Get("q"))
 
+	if len(query) > 100 {
+		http.Error(w, "Recherche trop longue", http.StatusBadRequest)
+		return
+	}
+
 	// Si pas de texte → on renvoie rien
 	if query == "" {
 		w.Write([]byte(""))

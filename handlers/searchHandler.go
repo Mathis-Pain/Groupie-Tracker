@@ -15,8 +15,9 @@ var NotFoundSearchRequest = template.Must(template.ParseFiles("templates/notfoun
 func SearchHandler(w http.ResponseWriter, r *http.Request) {
 	// Récupère ce qu'il y a dans l'url apres "query"
 	query := strings.ToLower(r.URL.Query().Get("query"))
-	if len(query) > 200 {
-		http.Error(w, "Recherche trop longue", http.StatusRequestEntityTooLarge)
+	if len(query) > 100 {
+		utils.StatusBadRequest(w)
+		return
 	}
 
 	locations := filters.FilterByLocations(utils.FullArtistList, query)

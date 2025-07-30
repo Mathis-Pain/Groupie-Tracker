@@ -23,6 +23,12 @@ func FilterHandlers(w http.ResponseWriter, r *http.Request) {
 	FilterList.Location = strings.ToLower(r.URL.Query().Get("location"))
 	FilterList.Year, _ = strconv.Atoi(r.URL.Query().Get("creationyear"))
 	FilterList.FirstAlbum, _ = strconv.Atoi(r.URL.Query().Get("firstalbum"))
+
+	if len(FilterList.Location) > 100 {
+		utils.StatusBadRequest(w)
+		return
+	}
+
 	members := r.URL.Query()["members"]
 	for _, s := range members {
 		n, _ := strconv.Atoi(string(s))
