@@ -21,7 +21,7 @@ type AdaptedDateLoc struct {
 }
 
 // fonction qui récupère les données pour un id donné
-func GetDateLocations(id int) []AdaptedDateLoc {
+func GetDateLocations(id int, mode int) []AdaptedDateLoc {
 	jsonURL := fmt.Sprint("https://groupietrackers.herokuapp.com/api/relation/", id)
 	content := ReadJson(jsonURL)
 	var DatesLocationBrut DatesLoc
@@ -35,12 +35,21 @@ func GetDateLocations(id int) []AdaptedDateLoc {
 	}
 	//Récupérer des données qui nous intéresse en parcourant les données brutes
 	for location, dates := range DatesLocationBrut.DatesLocations {
-		adapted = append(adapted, AdaptedDateLoc{
-			ID:          DatesLocationBrut.ID,
-			Location:    FormatLocations(location),
-			Dates:       dates,
-			Coordinates: GetCoordinates(location),
-		})
+		if mode == 0 {
+			adapted = append(adapted, AdaptedDateLoc{
+				ID:          DatesLocationBrut.ID,
+				Location:    FormatLocations(location),
+				Dates:       dates,
+				Coordinates: GetCoordinates(location),
+			})
+		} else {
+			adapted = append(adapted, AdaptedDateLoc{
+				ID:          DatesLocationBrut.ID,
+				Location:    FormatLocations(location),
+				Dates:       dates,
+				Coordinates: Coordinates{},
+			})
+		}
 	}
 	//S'assurer que les lieux sont triés par ordre alphabétique
 	sort.Slice(adapted, func(i, j int) bool {
