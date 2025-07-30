@@ -67,7 +67,7 @@ func FillConcertMap(artists []utils.Artist, citymap map[string]string) map[int][
 		go func(artistID int) {
 			defer wg.Done()
 			// Récupère la liste des lieux de concerts de l'artiste et prépare la slice pour la liste mise à jour
-			basicLocation := utils.GetDateLocations(artistID)
+			basicLocation := utils.GetDateLocations(artistID, 1)
 			artistconcert := make([]string, len(basicLocation))
 
 			// Parcourt la liste des lieux de concert pour la mettre à jour (minuscules, ajouter l'état, ajouter le pays)
