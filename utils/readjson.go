@@ -18,10 +18,16 @@ func ReadJson(jsonUrl string) []byte {
 	if resp.StatusCode != http.StatusOK {
 		return nil
 	}
+
+	//Limiter la taille du fichier lue | sécurité
+
+	limitedBody := io.LimitReader(resp.Body, 25000)
+
 	//Lire la totalité du fichier
-	content, err := io.ReadAll(resp.Body)
+	content, err := io.ReadAll(limitedBody)
 	if err != nil {
 		return nil
 	}
+
 	return content
 }
