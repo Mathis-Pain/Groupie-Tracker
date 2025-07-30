@@ -6,8 +6,8 @@ import (
 	"sync"
 )
 
-// Fonction pour ne garder que les groupes ayant des concerts dans l'une des villes, pays ou états (USA, Canada, Australie) demandés
 func FilterByLocations(artists []utils.Artist, request string) []utils.Artist {
+
 	request = strings.ToLower(request)
 	concertmap := BuildCityMap(request, artists)
 
@@ -37,4 +37,5 @@ func FilterByLocations(artists []utils.Artist, request string) []utils.Artist {
 	wg.Wait()
 
 	return filteredList
+
 }
