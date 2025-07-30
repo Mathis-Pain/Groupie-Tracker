@@ -27,7 +27,7 @@ type Coordinates struct {
 
 // Récupère la clé API pour charger la carte.
 // !! A passer en variable d'environnement si le site est déployé plus tard pour raisons de sécurité
-var APIKey = "pk.f499a26886f3ca8844f18c72a509bf4c"
+var APIKey = "pk.c739f98a366eb327fb9c960e4381dc25"
 
 func ExtractCoordinates(place string) (LatLong, bool) {
 	// Envoi de l'adresse dans la barre de recherche de la carte

@@ -68,10 +68,12 @@ func ArtistHandler(w http.ResponseWriter, r *http.Request) {
 		DatesLoc []utils.AdaptedDateLoc
 		Artist   utils.Artist
 		Video    string
+		Key      string
 	}{
 		DatesLoc: datesLoc,
 		Artist:   artist,
 		Video:    video,
+		Key:      utils.APIKey,
 	}
 
 	// Affichage
