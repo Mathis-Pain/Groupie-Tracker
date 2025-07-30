@@ -1,7 +1,6 @@
 package handlers
 
 import (
-	"encoding/json"
 	"groupie-tracker/utils"
 	"net/http"
 	"strings"
@@ -10,37 +9,28 @@ import (
 func SuggestHandler(w http.ResponseWriter, r *http.Request) {
 	query := strings.ToLower(r.URL.Query().Get("q"))
 
-	var groups []map[string]string
-	var members []map[string]string
-
+	// Si pas de texte → on renvoie rien
 	if query == "" {
-		json.NewEncoder(w).Encode([]map[string]string{})
+		w.Write([]byte(""))
 		return
 	}
 
-	for _, artist := range utils.FullArtistList {
-		// Chercher dans le nom de l'artiste (groupes)
-		if strings.Contains(strings.ToLower(artist.Name), query) {
-			groups = append(groups, map[string]string{
-				"name": artist.Name,
-				"type": "artiste/groupe",
-			})
-		}
+	var html string
 
-		// Chercher dans les membres
+	for _, artist := range utils.FullArtistList {
+		// Groupes
+		if strings.Contains(strings.ToLower(artist.Name), query) {
+			html += `<div class="suggestion-item"><strong>` + artist.Name + `</strong> <span class="type-label">– artiste/groupe</span></div>`
+		}
+		// Membres
 		for _, member := range artist.Members {
 			if strings.Contains(strings.ToLower(member), query) {
-				members = append(members, map[string]string{
-					"name": member,
-					"type": "membre",
-				})
+				html += `<div class="suggestion-item"><strong>` + member + `</strong> <span class="type-label">– membre</span></div>`
 			}
 		}
 	}
 
-	// On concatène les groupes en premier, puis les membres
-	results := append(groups, members...)
-
-	w.Header().Set("Content-Type", "application/json")
-	json.NewEncoder(w).Encode(results)
+	// On renvoie du HTML brut
+	w.Header().Set("Content-Type", "text/html; charset=utf-8")
+	w.Write([]byte(html))
 }
