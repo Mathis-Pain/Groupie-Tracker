@@ -595,16 +595,18 @@ body#notfoundsearchrequest {
 .filters #filtericon {
   cursor: pointer;
   appearance: none;
-  padding: 0px 20px;
-  width: 60px;
-  height: 44px;
-  background: url("../static/filtericon.png");
+  width: 45px;
+  height: 40px;
+  background-image: url("../static/filtericon.png");
+  background-size: cover;
+  filter: brightness(0) saturate(100%) invert(82%) sepia(60%) saturate(485%)
+    hue-rotate(324deg) brightness(90%) contrast(88%);
 }
 
 .filters {
   position: absolute;
-  right: 350px;
-  top: 15px;
+  right: 250px;
+  top: 13px;
 }
 
 /* Afficher / Masquer le menu des filtres */

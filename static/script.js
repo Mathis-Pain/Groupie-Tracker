@@ -109,43 +109,43 @@ document.addEventListener("DOMContentLoaded", function () {
   const searchInput = document.querySelector(".search");
   const suggestionsBox = document.getElementById("suggestions");
 
-  // Au départ, on cache le bloc
   suggestionsBox.style.display = "none";
 
   searchInput.addEventListener("input", () => {
     const query = searchInput.value.trim();
 
     if (query.length === 0) {
-      // Vide et cache les suggestions si rien n'est tapé
       suggestionsBox.innerHTML = "";
       suggestionsBox.style.display = "none";
       return;
     }
 
     fetch(`/suggest?q=${encodeURIComponent(query)}`)
-      .then((response) => response.json())
-      .then((data) => {
-        suggestionsBox.innerHTML = "";
+      .then((response) => response.text()) // On récupère du HTML
+      .then((html) => {
+        suggestionsBox.innerHTML = html;
 
-        if (data.length === 0) {
-          suggestionsBox.style.display = "none"; // cache si pas de résultat
-          return;
+        if (html.trim() === "") {
+          suggestionsBox.style.display = "none";
+        } else {
+          suggestionsBox.style.display = "block";
+
+          // On ajoute le clic sur chaque suggestion
+          suggestionsBox
+            .querySelectorAll(".suggestion-item")
+            .forEach((item) => {
+              item.addEventListener("click", () => {
+                const nameElement = item.querySelector("strong");
+                if (nameElement) {
+                  searchInput.value = nameElement.textContent.trim();
+                } else {
+                  searchInput.value = item.textContent.trim(); // fallback si pas de <strong>
+                }
+                suggestionsBox.innerHTML = "";
+                suggestionsBox.style.display = "none";
+              });
+            });
         }
-
-        data.forEach((item) => {
-          const div = document.createElement("div");
-          div.classList.add("suggestion-item");
-          div.innerHTML = `<strong>${item.name}</strong> <span class="type-label">– ${item.type}</span>`;
-          div.addEventListener("click", () => {
-            searchInput.value = item.name;
-            suggestionsBox.innerHTML = "";
-            suggestionsBox.style.display = "none";
-          });
-          suggestionsBox.appendChild(div);
-        });
-
-        // Affiche le bloc uniquement si on a des résultats
-        suggestionsBox.style.display = "block";
       })
       .catch((err) => {
         console.error("Erreur:", err);
@@ -153,7 +153,7 @@ document.addEventListener("DOMContentLoaded", function () {
       });
   });
 
-  // Cache le bloc si clic en dehors
+  // Fermer si clic ailleurs
   document.addEventListener("click", (e) => {
     if (!searchInput.contains(e.target) && !suggestionsBox.contains(e.target)) {
       suggestionsBox.style.display = "none";
