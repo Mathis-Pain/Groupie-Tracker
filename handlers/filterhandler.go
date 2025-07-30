@@ -16,9 +16,9 @@ type Filters struct {
 	Members    []int
 }
 
-var FilterList Filters
-
 func FilterHandlers(w http.ResponseWriter, r *http.Request) {
+
+	var FilterList Filters
 	// Récupère les demandes de filtres dans l'URL
 	FilterList.Location = strings.ToLower(r.URL.Query().Get("location"))
 	FilterList.Year, _ = strconv.Atoi(r.URL.Query().Get("creationyear"))
