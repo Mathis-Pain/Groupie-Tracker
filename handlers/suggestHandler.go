@@ -3,6 +3,7 @@ package handlers
 import (
 	"groupie-tracker/utils"
 	"net/http"
+	"strconv"
 	"strings"
 )
 
@@ -31,6 +32,21 @@ func SuggestHandler(w http.ResponseWriter, r *http.Request) {
 		for _, member := range artist.Members {
 			if strings.Contains(strings.ToLower(member), query) {
 				html += `<div class="suggestion-item"><strong>` + member + `</strong> <span class="type-label">– membre</span></div>`
+			}
+		}
+		if strings.Contains(strings.ToLower(artist.FirstAlbum), query) {
+			html += `<div class="suggestion-item"><strong>` + artist.FirstAlbum + `</strong> <span class="type-label">– First album</span></div>`
+		}
+		if strings.Contains(strconv.Itoa(artist.CreationDate), query) {
+			html += `<div class="suggestion-item"><strong>` + strconv.Itoa(artist.CreationDate) + `</strong> <span class="type-label">– Creation date</span></div>`
+		}
+
+		locations := utils.GetDateLocations(artist.ID, 1)
+		for _, location := range locations {
+			seen := false
+			if strings.Contains(strings.ToLower(location.Location), query) && !seen {
+				html += `<div class="suggestion-item"><strong>` + location.Location + `</strong> <span class="type-label">– Location</span></div>`
+				seen = true
 			}
 		}
 	}

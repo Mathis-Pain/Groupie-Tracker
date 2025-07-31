@@ -56,7 +56,13 @@ func FilterHandlers(w http.ResponseWriter, r *http.Request) {
 	if FilterList.Location != "" {
 		artists = filters.FilterByLocations(artists, FilterList.Location)
 	}
-
+	if len(artists) == 0 {
+		err := NotFoundSearchRequest.Execute(w, r)
+		if err != nil {
+			log.Println("Non execution template")
+			utils.InternalServError(w)
+		}
+	}
 	data := struct {
 		Artists []utils.Artist
 	}{
