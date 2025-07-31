@@ -11,8 +11,8 @@ import (
 
 type Filters struct {
 	Location   string
-	Year       int
-	FirstAlbum int
+	Year       [2]int
+	FirstAlbum [2]int
 	Members    []int
 }
 
@@ -21,8 +21,10 @@ func FilterHandlers(w http.ResponseWriter, r *http.Request) {
 	var FilterList Filters
 	// Récupère les demandes de filtres dans l'URL
 	FilterList.Location = strings.ToLower(r.URL.Query().Get("location"))
-	FilterList.Year, _ = strconv.Atoi(r.URL.Query().Get("creationyear"))
-	FilterList.FirstAlbum, _ = strconv.Atoi(r.URL.Query().Get("firstalbum"))
+	FilterList.Year[0], _ = strconv.Atoi(r.URL.Query().Get("yearmin"))
+	FilterList.Year[1], _ = strconv.Atoi(r.URL.Query().Get("yearmax"))
+	FilterList.FirstAlbum[0], _ = strconv.Atoi(r.URL.Query().Get("albummin"))
+	FilterList.FirstAlbum[1], _ = strconv.Atoi(r.URL.Query().Get("albummax"))
 
 	if len(FilterList.Location) > 100 {
 		utils.StatusBadRequest(w)
@@ -39,11 +41,11 @@ func FilterHandlers(w http.ResponseWriter, r *http.Request) {
 	artists := utils.FullArtistList
 
 	// Premier tri par rapport à la date de début de carrière (si ce n'est pas la date par défaut)
-	if FilterList.Year != 1965 {
+	if FilterList.Year[0] != 1965 && FilterList.Year[1] != 2025 {
 		artists = filters.FilterByCreationDate(artists, FilterList.Year)
 	}
 	// Deuxième tri par rapport à la sortie du premier album (si ce n'est pas la date par défaut)
-	if FilterList.FirstAlbum != 1965 {
+	if FilterList.FirstAlbum[0] != 1965 && FilterList.FirstAlbum[1] != 2025 {
 		artists = filters.FilterByFirstAlbum(artists, FilterList.FirstAlbum)
 	}
 	// Troisième tri par rapport au nombre de membres (si un nombre a été sélectionné)
