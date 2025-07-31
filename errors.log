@@ -1,2 +1,0 @@
-ERROR 2025/07/31 14:48:05 [::1]:56392 GET - /artistlist/filter [400]
-ERROR 2025/07/31 14:48:05 [::1]:56392 GET - /artistlist/static/favicon.ico [404]
