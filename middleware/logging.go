@@ -10,7 +10,7 @@ import (
 func LoggingMiddleware(logpath string) func(http.Handler) http.Handler {
 
 	// ouverture(ou création) du fichier de log, choix des paramètres, gestion d'erreur
-	logFile, err := os.OpenFile(logpath, os.O_APPEND|os.O_CREATE|os.O_WRONLY, 0644)
+	logFile, err := os.OpenFile(logpath, os.O_CREATE|os.O_WRONLY|os.O_TRUNC, 0644)
 	if err != nil {
 		log.Fatalf("Erreur à l'ouverture du fichier de log : %v", err)
 	}
