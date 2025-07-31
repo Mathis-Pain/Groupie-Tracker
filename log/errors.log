@@ -1,0 +1,2 @@
+ERROR 2025/07/31 15:53:00 [::1]:52488 GET - /static/guitar.png [404]
+ERROR 2025/07/31 15:54:21 [::1]:52488 GET - /static/guitar.png [404]
