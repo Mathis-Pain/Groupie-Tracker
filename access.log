@@ -1,3 +1,0 @@
-2025/07/31 14:47:55 [::1]:56392 GET /artistlist (5.7968ms)
-2025/07/31 14:48:05 [::1]:56392 GET /artistlist/filter (0s)
-2025/07/31 14:48:05 [::1]:56392 GET /artistlist/static/favicon.ico (0s)

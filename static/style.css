@@ -20,6 +20,11 @@
   color: var(--color-white);
 }
 
+/* Barres de défilement */
+::-webkit-scrollbar {height:12px; width:5px; background:var(--color-maintext); margin-right:5px;}
+::-webkit-scrollbar-thumb {background:var(--color-linkback); height:30px; }
+::-webkit-scrollbar-corner {background:none;}
+
 /************************** Fonds de pages et structure du body **************************/
 body {
   background-size: cover;
@@ -420,6 +425,39 @@ header .searchbar .search {
   text-indent: -9999px;
 }
 
+/* Affichage des suggestions */
+.suggestions {
+  position: absolute;
+  top: 100%; /* juste sous la barre */
+  left: 0;
+  margin: auto; /* centre horizontalement */
+  max-width: 280px;
+  background: var(--color-linkback);
+  border: 1px solid #ccc;
+  border-radius: 8px; /* coins arrondis partout */
+  max-height: 200px;
+  overflow-y: auto;
+  z-index: 100;
+  box-sizing: border-box;
+  width: 100%;
+}
+
+.suggestion-item {
+  padding: 8px;
+  cursor: pointer;
+  text-align: left;
+}
+
+.suggestion-item:hover {
+  background: var(--color-maintext);
+}
+
+.type-label {
+  font-size: 0.85em;
+  color: var(--color-linktext);
+}
+
+
 /************************** Page artiste **************************/
 /* Bloc général */
 .artist-container {
@@ -473,6 +511,7 @@ header .searchbar .search {
   height: 400px;
   background-color: #7a2f00;
   border-radius: 10px;
+  overflow-y: auto;
 }
 
 /*** Liste des dates ***/
@@ -568,12 +607,13 @@ header .searchbar .search {
   max-width:100%;
   height:600px;
   margin:auto;
+  filter: hue-rotate(180deg);
 }
 
 /* Aspect de l'infobulle au clic sur le marqueur */
 .maplibregl-popup-content {
   font-family: var(--font-maintext);
-  color:var(--color-linkback);
+  color: rgb(140, 175, 240);
 }
 
 /************************** Affichage notfoundsearchrequest **************************/
@@ -837,37 +877,58 @@ float:left;
     letter-spacing: initial;
     filter: contrast(130%);
   }
+
+  /* Affichage de la barre de navigation */
+  .header .searchbar {
+    position: initial;
+  }
+
+  .filters {
+    right:initial;
+    top:80px;
+  }
+
+  .filters #filtericon {
+    margin-left:-260px;
+  }
+  
+  #artistcontainer {
+    margin-top:80px;
+  }
+
+  .header a, .header a:hover {
+    background-image: url("../static/home.png");
+    color:transparent;
+    width:40px;
+    height:35px;
+    background-size: cover;
+    background-repeat: no-repeat;
+    overflow: hidden;
+    top:15px;left:5px;
+  }
+
+  .header a:hover {
+    text-decoration: initial;
+  }
+
+  /* Affichage de la page artiste */
+  .artist-container {
+    display: block;
+  }
+
+  #infoblock {
+    width:80%;
+    margin: 80px auto 15px auto;
+  }
+
+  .column-container {
+    width:95%;
+    margin:auto;
+    margin-bottom: 15px;
+  }
+
+  .videoblock, .column-container img {
+    display: none;
+  }
 }
 /************************** Fin de la version téléphone **************************/
-/************************** Test search barre **************************/
-
-.suggestions {
-  position: absolute;
-  top: 100%; /* juste sous la barre */
-  left: 0;
-  margin: auto; /* centre horizontalement */
-  max-width: 280px;
-  background: var(--color-linkback);
-  border: 1px solid #ccc;
-  border-radius: 8px; /* coins arrondis partout */
-  max-height: 200px;
-  overflow-y: auto;
-  z-index: 100;
-  box-sizing: border-box;
-  width: 100%;
-}
-
-.suggestion-item {
-  padding: 8px;
-  cursor: pointer;
-  text-align: left;
-}
-
-.suggestion-item:hover {
-  background: var(--color-maintext);
-}
-
-.type-label {
-  font-size: 0.85em;
-  color: var(--color-linktext);
-}
