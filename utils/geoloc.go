@@ -7,6 +7,7 @@ import (
 	"log"
 	"net/http"
 	"net/url"
+	"os"
 	"strconv"
 	"strings"
 	"time"
@@ -25,11 +26,10 @@ type Coordinates struct {
 	Name      string
 }
 
-// Récupère la clé API pour charger la carte.
-// !! A passer en variable d'environnement si le site est déployé plus tard pour raisons de sécurité
-var APIKey = "pk.c739f98a366eb327fb9c960e4381dc25"
-
 func ExtractCoordinates(place string) (LatLong, bool) {
+	// Récupère la clé API pour charger la carte.
+	APIKey := os.Getenv("APIKey")
+
 	// Envoi de l'adresse dans la barre de recherche de la carte
 	encodedAddress := url.QueryEscape(place)
 	requestURL := fmt.Sprintf("https://eu1.locationiq.com/v1/search.php?key=%s&q=%s&format=json", APIKey, encodedAddress)
