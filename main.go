@@ -9,7 +9,7 @@ import (
 )
 
 func main() {
-	mux := middleware.LoggingMiddleware("access.log")(routes.InitRoutes())
+	mux := middleware.LoggingErrorMiddleware("errors.log")(middleware.LoggingMiddleware("access.log")(routes.InitRoutes()))
 	fmt.Println("Serveur démarré sur http://localhost:5080 ...")
 	if err := http.ListenAndServe(":5080", mux); err != nil {
 		log.Fatal("Erreur serveur : ", err)
