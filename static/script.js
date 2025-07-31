@@ -1,47 +1,102 @@
-// ---------------------- Fonction pour la gestion des range dans la liste des filtres
-// ---------- Création des variables pour influencer plus facilement les éléments
-// Sliders
-var slideryear = document.getElementById("filteryear");
-var slideralbum = document.getElementById("filteralbum");
+  // ---------------------- Fonction pour la gestion des range dans la liste des filtres
+document.addEventListener("DOMContentLoaded", () => {
+  
+  // Distance minimum de deux années pour éviter la superposition des sliders
+  const minSep = 2; 
 
-// Span contenant l'année
-var resultyear = document.getElementById("selectedyear");
-var resultalbum = document.getElementById("selectedalbum");
+  function setupDualRangeSlider(dualRangeElement) {
+  // ---------- Création des variables pour influencer plus facilement les éléments
+  // Barre du slider
+    const rangeSlider = dualRangeElement.querySelector(".range-slider");
+    const rangeSelected = dualRangeElement.querySelector(".range-selected");
+  // Minimum et maximum actuellement sélectionnés sur le slider
+    const minInput = dualRangeElement.querySelector("input.min");
+    const maxInput = dualRangeElement.querySelector("input.max");
+  // Zone d'affichage des années sélectionnées
+    const minYear = dualRangeElement.querySelector(".min-value");
+    const maxYear = dualRangeElement.querySelector(".max-value");
 
-// -------------- Affichage de l'année à droite des range
-// Valeur par défaut au chargement de la page
-resultyear.innerHTML = slideryear.value;
-resultalbum.innerHTML = slideralbum.value;
+    function updateSlider() {
+      let minVal = parseInt(minInput.value);
+      let maxVal = parseInt(maxInput.value);
 
-// Mise à jour de la valeur à chaque action sur les sliders
-slideryear.oninput = function () {
-  resultyear.innerHTML = this.value;
-};
+      // S'assure que la distance minimum de 2 années entre les sliders est respectée
+      if (maxVal - minVal < minSep) {
+            if (minVal > maxVal - minSep) {
+                minInput.value = maxVal - minSep;
+            }
+            if (maxVal < minVal + minSep) {
+                maxInput.value = minVal + minSep;
+            }
 
-slideralbum.oninput = function () {
-  resultalbum.innerHTML = this.value;
-};
+        // Puis change la valeur minimum et la valeur maximum en fonction des données entrées dans le slider
+        minVal = parseInt(minInput.value);
+        maxVal = parseInt(maxInput.value);
+      }
 
-// ------------- Modification de l'apparence de la barre à chaque mouvement du slider
-slideryear.addEventListener("input", (event) => {
-  const tempyearValue = event.target.value;
-  // Calcule le pourcentage correspondant à l'année sélectionnée pour placer correctement la couleur
-  const progress =
-    ((tempyearValue - slideryear.min) / (slideryear.max - slideryear.min)) *
-    100;
-  // Place la couleur
-  slideryear.style.background = `linear-gradient(to right,  #7a2f00 ${progress}%, #daad6a ${progress}%)`;
-});
+      // Création des variables pour le minimum et le maximum afin de ne pas dépasser la limite (1965 - 2025)
+      // Récupération de l'écart maximal entre les deux pour le calcul du pourcentage
+      const minRange = parseInt(minInput.min);
+      const maxRange = parseInt(minInput.max); 
+      const totalRange = maxRange - minRange;
 
-slideralbum.addEventListener("input", (event) => {
-  const tempalbumslideralbumValue = event.target.value;
+      // Calcule la zone sélectionnée pour l'affichae visuel dans la barre du slider
+      const minPercentage = ((minVal - minRange) / totalRange) * 100;
+      const maxPercentage = ((maxRange - maxVal) / totalRange) * 100;
 
-  const progress =
-    ((tempalbumslideralbumValue - slideralbum.min) /
-      (slideralbum.max - slideralbum.min)) *
-    100;
+      // Applique le style dans le css
+      rangeSelected.style.left = minPercentage + "%";
+      rangeSelected.style.right = maxPercentage + "%";
 
-  slideralbum.style.background = `linear-gradient(to right,  #7a2f00 ${progress}%, #daad6a ${progress}%)`;
+      // Inscrit les années sélectionnées dans les span
+      minYear.textContent = minVal;
+      maxYear.textContent = maxVal;
+    }
+
+    // ------------------ Fonction pour pouvoir sélectionner en cliquant directement sur la barre
+    function handleTrackClick(e) {
+      const sliderRect = rangeSlider.getBoundingClientRect();
+      const clickX = e.clientX - sliderRect.left; 
+      const trackWidth = sliderRect.width;
+
+      // Calcule la valeur à sélectionnée par le clic
+      const minRange = parseInt(minInput.min);
+      const maxRange = parseInt(minInput.max);
+      const totalRange = maxRange - minRange;
+
+      const clickedValue = Math.round((clickX / trackWidth) * totalRange) + minRange;
+
+      let minVal = parseInt(minInput.value);
+      let maxVal = parseInt(maxInput.value);
+
+      // Détermine s'il faut déplacer le minimum ou le maximum (selon lequel est le plus proche du clic)
+      if (Math.abs(clickedValue - minVal) <= Math.abs(clickedValue - maxVal)) {
+        minInput.value = Math.min(clickedValue, maxVal - minSep);
+      } else {
+        maxInput.value = Math.max(clickedValue, minVal + minSep);
+      }
+
+
+      // Dispatch an 'input' event to trigger the updateSlider function
+      // This ensures all connected logic (like rangeSelected styling and value display)
+      // is updated automatically.
+      const event = new Event('input', { bubbles: true });
+      minInput.dispatchEvent(event); // Dispatch on minInput, but maxInput would also work
+                                    // if it's the one that moved.
+                                    // A more robust solution might check which one actually changed.
+    }
+
+    // Mise en place des sliders au chargement de la page
+    updateSlider();
+
+    // ----- Met à jour le slider selon les actions de l'utilisateur
+    minInput.addEventListener("input", updateSlider); // Déplacement du minimum
+    maxInput.addEventListener("input", updateSlider); // Déplacement du maximum
+    rangeSlider.addEventListener("click", handleTrackClick); // Clic sur la barre
+  }
+
+  // Sélectionne tous les double range de la page pour leur appliquer la fonction
+  document.querySelectorAll(".dual-range").forEach(setupDualRangeSlider);
 });
 
 // ---------------------- Fonction pour l'affichage de la liste des artistes

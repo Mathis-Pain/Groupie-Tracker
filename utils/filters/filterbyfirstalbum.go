@@ -8,7 +8,7 @@ import (
 )
 
 // Filtre pour ne garder que les groupes dont le premier album date d'après la date demandée (par année)
-func FilterByFirstAlbum(artists []utils.Artist, request int) []utils.Artist {
+func FilterByFirstAlbum(artists []utils.Artist, request [2]int) []utils.Artist {
 
 	var filteredList []utils.Artist
 
@@ -25,7 +25,7 @@ func FilterByFirstAlbum(artists []utils.Artist, request int) []utils.Artist {
 			continue
 		}
 		// Si l'année est comprise dans la requête, ajoute l'artiste à la liste
-		if year >= request {
+		if year >= request[0] && year <= request[1] {
 			filteredList = append(filteredList, current)
 		}
 	}
