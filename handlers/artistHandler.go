@@ -5,6 +5,7 @@ import (
 	"html/template"
 	"log"
 	"net/http"
+	"os"
 	"strconv"
 	"strings"
 	"sync"
@@ -73,7 +74,7 @@ func ArtistHandler(w http.ResponseWriter, r *http.Request) {
 		DatesLoc: datesLoc,
 		Artist:   artist,
 		Video:    video,
-		Key:      utils.APIKey,
+		Key:      os.Getenv("APIKey"),
 	}
 
 	// Affichage

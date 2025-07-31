@@ -21,9 +21,19 @@
 }
 
 /* Barres de défilement */
-::-webkit-scrollbar {height:12px; width:5px; background:var(--color-maintext); margin-right:5px;}
-::-webkit-scrollbar-thumb {background:var(--color-linkback); height:30px; }
-::-webkit-scrollbar-corner {background:none;}
+::-webkit-scrollbar {
+  height: 12px;
+  width: 5px;
+  background: var(--color-maintext);
+  margin-right: 5px;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-linkback);
+  height: 30px;
+}
+::-webkit-scrollbar-corner {
+  background: none;
+}
 
 /************************** Fonds de pages et structure du body **************************/
 body {
@@ -33,7 +43,7 @@ body {
 /* Page d'accueil et pages d'erreur */
 body#home,
 body#error {
-  background-image: url(./homebackground.png);
+  background-image: url(../static/images/homebackground.png);
 }
 
 body#error {
@@ -82,7 +92,7 @@ body#error {
 /* Page liste des artistes et pages artistes */
 body#artistlist,
 body#artist {
-  background-image: url(./artistListBackground.png);
+  background-image: url(../static/images/artistListBackground.png);
   padding-top: 60px;
 }
 
@@ -227,7 +237,7 @@ footer strong {
   position: absolute;
   top: 0;
   left: 0;
-  background-image: url(./artistTicket.png);
+  background-image: url(../static/images/artistTicket.png);
   background-position: top right;
   width: 194px;
   height: 200px;
@@ -411,7 +421,7 @@ header .searchbar .search {
   margin-right: 30px;
   background-color: #b16222;
   border-radius: 0px 5px 5px 0px;
-  background-image: url(./record_no_background.png);
+  background-image: url(../static/images/record_no_background.png);
   background-size: contain;
   background-repeat: no-repeat;
   background-position: center;
@@ -456,7 +466,6 @@ header .searchbar .search {
   font-size: 0.85em;
   color: var(--color-linktext);
 }
-
 
 /************************** Page artiste **************************/
 /* Bloc général */
@@ -603,10 +612,10 @@ header .searchbar .search {
 
 /*** Carte des concerts ***/
 #map {
-  width:900px; 
-  max-width:100%;
-  height:600px;
-  margin:auto;
+  width: 900px;
+  max-width: 100%;
+  height: 600px;
+  margin: auto;
   filter: hue-rotate(180deg);
 }
 
@@ -618,7 +627,7 @@ header .searchbar .search {
 
 /************************** Affichage notfoundsearchrequest **************************/
 body#notfoundsearchrequest {
-  background-image: url(./artistListBackground.png);
+  background-image: url(../static/images/artistListBackground.png);
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -651,7 +660,7 @@ body#notfoundsearchrequest {
   appearance: none;
   width: 45px;
   height: 40px;
-  background-image: url("../static/filtericon.png");
+  background-image: url("../static/images/filtericon.png");
   background-size: cover;
   filter: brightness(0) saturate(100%) invert(82%) sepia(60%) saturate(485%)
     hue-rotate(324deg) brightness(90%) contrast(88%);
@@ -729,7 +738,7 @@ body#notfoundsearchrequest {
 }
 .range-input input {
   position: absolute;
-  left:0%;
+  left: 0%;
   width: 100%;
   height: 5px;
   top: -7px;
@@ -767,11 +776,11 @@ body#notfoundsearchrequest {
 }
 
 .range-input .min-value {
-float:left;
+  float: left;
 }
 
 .range-input .max-value {
-  float:right;
+  float: right;
 }
 
 /* Nombre de membres */
@@ -830,7 +839,7 @@ float:left;
   /* Changement de fond pour une image verticale */
   body#home,
   body#error {
-    background-image: url(./phone-homebackground.png);
+    background-image: url(../static/images/phone-homebackground.png);
     background-size: cover;
   }
 
@@ -884,27 +893,29 @@ float:left;
   }
 
   .filters {
-    right:initial;
-    top:80px;
+    right: initial;
+    top: 80px;
   }
 
   .filters #filtericon {
-    margin-left:-260px;
-  }
-  
-  #artistcontainer {
-    margin-top:80px;
+    margin-left: -260px;
   }
 
-  .header a, .header a:hover {
-    background-image: url("../static/home.png");
-    color:transparent;
-    width:40px;
-    height:35px;
+  #artistcontainer {
+    margin-top: 80px;
+  }
+
+  .header a,
+  .header a:hover {
+    background-image: url("../static/images/home.png");
+    color: transparent;
+    width: 40px;
+    height: 35px;
     background-size: cover;
     background-repeat: no-repeat;
     overflow: hidden;
-    top:15px;left:5px;
+    top: 15px;
+    left: 5px;
   }
 
   .header a:hover {
@@ -917,17 +928,18 @@ float:left;
   }
 
   #infoblock {
-    width:80%;
+    width: 80%;
     margin: 80px auto 15px auto;
   }
 
   .column-container {
-    width:95%;
-    margin:auto;
+    width: 95%;
+    margin: auto;
     margin-bottom: 15px;
   }
 
-  .videoblock, .column-container img {
+  .videoblock,
+  .column-container img {
     display: none;
   }
 }
