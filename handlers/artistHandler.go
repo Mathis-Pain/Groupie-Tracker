@@ -14,8 +14,8 @@ import (
 var artistHtml = template.Must(template.ParseFiles("templates/artist.html"))
 
 func ArtistHandler(w http.ResponseWriter, r *http.Request) {
-
-	path := strings.Trim(r.URL.Path, "/") // retire les "/" au début/fin
+	// retire les "/" au début/fin
+	path := strings.Trim(r.URL.Path, "/")
 	parts := strings.Split(path, "/")
 
 	// Vérification de la validité de l'URL AVANT de lancer des goroutines

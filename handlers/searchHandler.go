@@ -19,16 +19,15 @@ func SearchHandler(w http.ResponseWriter, r *http.Request) {
 		utils.StatusBadRequest(w)
 		return
 	}
-
+	// Recherche de concordance entre le query et les lieux de concert
 	locations := filters.FilterByLocations(utils.FullArtistList, query)
 	if utils.FullArtistList == nil {
 		return
 	}
 
 	var filteredArtists []utils.Artist
-
+	// Recherche de concordance entre le query et la liste d’information disponible sur les groupes/artistes
 	for _, artist := range utils.FullArtistList {
-
 		if strings.Contains(strings.ToLower(artist.Name), query) {
 			filteredArtists = append(filteredArtists, artist)
 		} else if strings.Contains(strings.ToLower(artist.FirstAlbum), query) {
@@ -55,13 +54,13 @@ func SearchHandler(w http.ResponseWriter, r *http.Request) {
 			utils.InternalServError(w)
 		}
 	}
-
+	// on crée la structure qui contient tous les résultats trouvés
 	data := struct {
 		Artists []utils.Artist
 	}{
 		Artists: filteredArtists,
 	}
-
+	// on l'execute dans artistListHtml
 	err := artistListHmtl.Execute(w, data)
 	if err != nil {
 		log.Println("Non execution template")
