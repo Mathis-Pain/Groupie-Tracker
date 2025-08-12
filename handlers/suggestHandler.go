@@ -8,6 +8,7 @@ import (
 )
 
 func SuggestHandler(w http.ResponseWriter, r *http.Request) {
+	// Récupère ce qu'il y a dans l'url apres "q"
 	query := strings.ToLower(r.URL.Query().Get("q"))
 
 	if len(query) > 100 {
