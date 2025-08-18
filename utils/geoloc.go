@@ -52,7 +52,7 @@ func ExtractCoordinates(place string) (LatLong, bool) {
 	}
 
 	if resp.StatusCode != http.StatusOK {
-		log.Printf("LocationIQ Geocoder returned non-OK status: %v - %v", resp.StatusCode, content)
+		log.Printf("LocationIQ Geocoder returned non-OK status: %v - %v", resp.StatusCode, string(content))
 		return LatLong{}, false
 	}
 

@@ -42,17 +42,22 @@ func ArtistHandler(w http.ResponseWriter, r *http.Request) {
 
 	// Variables pour les goroutines
 	var (
-		wg       sync.WaitGroup
-		datesLoc []utils.AdaptedDateLoc
-		artist   utils.Artist
-		video    string
+		wg        sync.WaitGroup
+		datesLoc  []utils.AdaptedDateLoc
+		artist    utils.Artist
+		video     string
+		locations []string
 	)
 
 	// Lancer les traitements en parallèle
 	wg.Add(3)
 	go func() {
 		defer wg.Done()
-		datesLoc = utils.GetDateLocations(id, 0)
+		datesLoc = utils.GetDateLocations(id)
+
+		for _, concert := range datesLoc {
+			locations = append(locations, concert.Location)
+		}
 	}()
 	go func() {
 		defer wg.Done()
@@ -66,15 +71,17 @@ func ArtistHandler(w http.ResponseWriter, r *http.Request) {
 
 	// Données pour le template
 	data := struct {
-		DatesLoc []utils.AdaptedDateLoc
-		Artist   utils.Artist
-		Video    string
-		Key      string
+		DatesLoc  []utils.AdaptedDateLoc
+		Artist    utils.Artist
+		Video     string
+		Key       string
+		Locations []string // Liste des villes dans une slice à part pour le chargement différé de la carte
 	}{
-		DatesLoc: datesLoc,
-		Artist:   artist,
-		Video:    video,
-		Key:      os.Getenv("APIKey"),
+		DatesLoc:  datesLoc,
+		Artist:    artist,
+		Video:     video,
+		Key:       os.Getenv("APIKey"),
+		Locations: locations,
 	}
 
 	// Affichage
