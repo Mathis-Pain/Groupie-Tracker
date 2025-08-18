@@ -1,16 +1,6 @@
-<<<<<<< HEAD
-2025/08/18 09:41:41 [::1]:49659 GET / (1.757ms)
-2025/08/18 09:41:41 [::1]:49659 GET /static/images/homebackground.png (6.927375ms)
-2025/08/18 09:41:49 [::1]:49659 GET /artistlist (1.810958ms)
-2025/08/18 09:41:53 [::1]:49659 GET /artist/5 (2.395964958s)
-2025/08/18 09:41:53 [::1]:49659 GET /static/images/Ticket-artiste-BG.png (1.401333ms)
-2025/08/18 09:41:53 [::1]:49659 GET /static/images/guitar.png (515.125µs)
-2025/08/18 09:42:15 [::1]:49659 GET /search (485.714167ms)
-=======
 2025/08/12 11:27:20 [::1]:50885 GET / (2.355584ms)
 2025/08/12 11:27:21 [::1]:50885 GET /artistlist (1.436833ms)
 2025/08/12 11:27:27 [::1]:50885 GET /suggest (3.830300416s)
 2025/08/12 11:32:55 [::1]:50900 GET /.well-known/appspecific/com.chrome.devtools.json (275.25µs)
 2025/08/12 11:32:58 [::1]:50900 GET /static/images/home.png (7.769417ms)
 2025/08/12 11:33:48 [::1]:50900 GET /suggest (4.285018083s)
->>>>>>> 6d60a72 (update loggingerror with os.O_TRUNC)

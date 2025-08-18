@@ -50,7 +50,7 @@ func SuggestHandler(w http.ResponseWriter, r *http.Request) {
 		}
 
 		// Lieux
-		locations := utils.GetDateLocations(artist.ID, 1)
+		locations := utils.GetDateLocations(artist.ID)
 		for _, location := range locations {
 			locNormalized := strings.TrimSpace(strings.ToLower(location.Location))
 			if strings.Contains(locNormalized, query) && !seenLocations[locNormalized] {

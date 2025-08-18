@@ -29,6 +29,8 @@ func InitRoutes() *http.ServeMux {
 
 	mux.HandleFunc("/suggest", middleware.OnlyGET(handlers.SuggestHandler))
 
+	mux.HandleFunc("/api/geocode", middleware.OnlyPOST(handlers.GeoHandler))
+
 	fs := http.FileServer(http.Dir("static"))
 	mux.Handle("/static/", http.StripPrefix("/static/", fs))
 
