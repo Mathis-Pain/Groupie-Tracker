@@ -56,7 +56,7 @@ func ArtistHandler(w http.ResponseWriter, r *http.Request) {
 		datesLoc = utils.GetDateLocations(id)
 
 		for _, concert := range datesLoc {
-			current := strings.ReplaceAll(concert.Location, " ", "")
+			current := strings.ReplaceAll(concert.Location, ", ", ",")
 			locations = append(locations, current)
 		}
 	}()

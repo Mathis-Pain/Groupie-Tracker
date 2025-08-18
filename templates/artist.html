@@ -141,7 +141,7 @@
 
                 // Place une infobulle (popup) contenant le nom du lieu de concert
                 var popup = new maplibregl.Popup({ offset: 25 })
-                    .setHTML('<h3>' + concert.name + '</h3>'); // Use concert.name, not JSON.parse(concert.Location)
+                    .setHTML('<h3>' + concert.Name + '</h3>'); // Use concert.name, not JSON.parse(concert.Location)
                 marker.setPopup(popup);
             }
         });
