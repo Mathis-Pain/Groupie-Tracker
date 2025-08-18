@@ -51,14 +51,12 @@ Pour lancer le projet, assurez-vous d'avoir Go installé sur votre machine.
 
 1.  **Cloner le dépôt :**
 
-    git clone [URL_DE_VOTRE_DEPOT]
+    git clone https://zone01normandie.org/git/mpain/groupie-tracker.git
     cd groupie-tracker
 
 2.  **Lancer le serveur Go :**
 
-    `go run main.go`
+    `go run .`
 
 3.  **Accéder à l'application :**
     Ouvrez votre navigateur et naviguez vers `http://localhost:5080`
-
-## Structure du Projet (Exemple Suggéré)
