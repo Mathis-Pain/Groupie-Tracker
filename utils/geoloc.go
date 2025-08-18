@@ -101,6 +101,6 @@ func GetCoordinates(place string) Coordinates {
 		return Coordinates{}
 	}
 	coordinates := ConvertCoordinates(result, place)
-	time.Sleep(550 * time.Millisecond)
+	time.Sleep(600 * time.Millisecond)
 	return coordinates
 }
