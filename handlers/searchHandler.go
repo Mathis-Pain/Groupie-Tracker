@@ -54,6 +54,13 @@ func SearchHandler(w http.ResponseWriter, r *http.Request) {
 			utils.InternalServError(w)
 		}
 	}
+
+	if len(filteredArtists) == 1 {
+		artistID := filteredArtists[0].ID
+		http.Redirect(w, r, "/artist/"+strconv.Itoa(artistID), http.StatusSeeOther)
+		return
+	}
+
 	// on crée la structure qui contient tous les résultats trouvés
 	data := struct {
 		Artists []utils.Artist
@@ -66,5 +73,4 @@ func SearchHandler(w http.ResponseWriter, r *http.Request) {
 		log.Println("Non execution template")
 		utils.InternalServError(w)
 	}
-
 }
