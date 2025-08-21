@@ -2,7 +2,7 @@ package handlers
 
 import (
 	"encoding/json"
-	"groupie-tracker/utils"
+	"groupie-tracker/utils/geoloc"
 	"log"
 	"net/http"
 )
@@ -15,7 +15,7 @@ type PlacesToMap struct {
 }
 
 type FinalMapData struct {
-	Coordinates []utils.Coordinates `json:"Coordinates"`
+	Coordinates []geoloc.Coordinates `json:"Coordinates"`
 }
 
 func GeoHandler(w http.ResponseWriter, r *http.Request) {
@@ -28,9 +28,9 @@ func GeoHandler(w http.ResponseWriter, r *http.Request) {
 	}
 
 	// Récupère les coordonnées pour chaque ville avec les fonctions de géolocalisation
-	var coordinates []utils.Coordinates
+	var coordinates []geoloc.Coordinates
 	for _, location := range places.Locations {
-		coords := utils.GetCoordinates(location)
+		coords := geoloc.GetCoordinates(location)
 		coordinates = append(coordinates, coords)
 	}
 

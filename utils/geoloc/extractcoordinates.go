@@ -1,4 +1,4 @@
-package utils
+package geoloc
 
 import (
 	"encoding/json"
@@ -8,22 +8,12 @@ import (
 	"net/http"
 	"net/url"
 	"os"
-	"strconv"
-	"strings"
-	"time"
 )
 
 type LatLong struct {
 	Latitude  string `json:"lat"` // Latitude string
 	Longitude string `json:"lon"` // Longitude string
 	Icon      string `json:"icon"`
-}
-
-type Coordinates struct {
-	Latitude  float64
-	Longitude float64
-	Icon      string
-	Name      string
 }
 
 func ExtractCoordinates(place string) (LatLong, bool) {
@@ -69,38 +59,4 @@ func ExtractCoordinates(place string) (LatLong, bool) {
 	result := searchResults[0]
 
 	return result, true
-}
-
-func ConvertCoordinates(result LatLong, place string) Coordinates {
-	var converted Coordinates
-	lat, err := strconv.ParseFloat(result.Latitude, 64)
-	if err != nil {
-		log.Print("error converting latitude.")
-		return Coordinates{}
-	}
-	lon, err2 := strconv.ParseFloat(result.Longitude, 64)
-	if err2 != nil {
-		log.Print("error converting longitude.")
-		return Coordinates{}
-	}
-
-	converted.Latitude = lat
-	converted.Longitude = lon
-	converted.Icon = result.Icon
-	// Récupération du nom de la ville seulement (sans le pays, l'état, etc)
-	parts := strings.Split(place, ",")
-	converted.Name = parts[0]
-
-	return converted
-}
-
-func GetCoordinates(place string) Coordinates {
-	// Récupère les coordonées GPS du lieu demandé
-	result, valid := ExtractCoordinates(place)
-	if !valid {
-		return Coordinates{}
-	}
-	coordinates := ConvertCoordinates(result, place)
-	time.Sleep(600 * time.Millisecond)
-	return coordinates
 }
