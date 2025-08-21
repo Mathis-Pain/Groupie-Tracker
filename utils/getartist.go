@@ -2,26 +2,18 @@ package utils
 
 import (
 	"encoding/json"
+	"groupie-tracker/models"
 )
-
-type Artist struct {
-	ID           int      `json:"id"`
-	Image        string   `json:"image"`
-	Name         string   `json:"name"`
-	Members      []string `json:"members"`
-	CreationDate int      `json:"creationDate"`
-	FirstAlbum   string   `json:"firstAlbum"`
-}
 
 var FullArtistList = GetArtists()
 
-func GetArtists() []Artist {
+func GetArtists() []models.Artist {
 	jsonURL := "https://groupietrackers.herokuapp.com/api/artists"
 
 	content := ReadJson(jsonURL)
 
 	// Create slice structures Artist
-	var sliceStructArtists []Artist
+	var sliceStructArtists []models.Artist
 
 	// Add data of artist to sliceStructArtists
 	err := json.Unmarshal(content, &sliceStructArtists)

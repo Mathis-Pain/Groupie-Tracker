@@ -2,6 +2,7 @@ package filters
 
 import (
 	"encoding/json"
+	"groupie-tracker/models"
 	"groupie-tracker/utils"
 	"io"
 	"os"
@@ -9,13 +10,8 @@ import (
 	"sync"
 )
 
-type CityAndStates struct {
-	State  string
-	Cities []string
-}
-
 // Crée une structure pour ranger les villes par état et par pays (pour le fonctionnement interne de FilterByLocations)
-func CityAndState() []CityAndStates {
+func CityAndState() []models.CityAndStates {
 	jsonFile, err := os.Open("./static/statescities.json")
 	if err != nil {
 		return nil
@@ -28,7 +24,7 @@ func CityAndState() []CityAndStates {
 		return nil
 	}
 
-	var cityandstate []CityAndStates
+	var cityandstate []models.CityAndStates
 
 	err = json.Unmarshal(content, &cityandstate)
 	if err != nil {
@@ -38,7 +34,7 @@ func CityAndState() []CityAndStates {
 	return cityandstate
 }
 
-func BuildCityMap(request string, artists []utils.Artist) map[int][]string {
+func BuildCityMap(request string, artists []models.Artist) map[int][]string {
 	citystate := CityAndState()
 
 	citymap := make(map[string]string)
@@ -54,7 +50,7 @@ func BuildCityMap(request string, artists []utils.Artist) map[int][]string {
 	return concertmap
 }
 
-func FillConcertMap(artists []utils.Artist, citymap map[string]string) map[int][]string {
+func FillConcertMap(artists []models.Artist, citymap map[string]string) map[int][]string {
 	concertmap := make(map[int][]string)
 	// Empêche les processus parallèles d'écrire sur le fichier exactement en même temps (évite les corruptions de données)
 	var concertmu sync.Mutex

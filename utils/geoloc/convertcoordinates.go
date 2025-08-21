@@ -1,29 +1,23 @@
 package geoloc
 
 import (
+	"groupie-tracker/models"
 	"log"
 	"strconv"
 	"strings"
 )
 
-type Coordinates struct {
-	Latitude  float64
-	Longitude float64
-	Icon      string
-	Name      string
-}
-
-func ConvertCoordinates(result LatLong, place string) Coordinates {
-	var converted Coordinates
+func ConvertCoordinates(result models.LatLong, place string) models.Coordinates {
+	var converted models.Coordinates
 	lat, err := strconv.ParseFloat(result.Latitude, 64)
 	if err != nil {
 		log.Print("error converting latitude.")
-		return Coordinates{}
+		return models.Coordinates{}
 	}
 	lon, err2 := strconv.ParseFloat(result.Longitude, 64)
 	if err2 != nil {
 		log.Print("error converting longitude.")
-		return Coordinates{}
+		return models.Coordinates{}
 	}
 
 	converted.Latitude = lat

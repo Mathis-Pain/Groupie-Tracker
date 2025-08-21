@@ -1,9 +1,12 @@
 package utils
 
-import "sort"
+import (
+	"groupie-tracker/models"
+	"sort"
+)
 
 // Fonction pour trier les groupes par date de création
-func SortByCreationDate(artists []Artist, request int, order bool) []Artist {
+func SortByCreationDate(artists []models.Artist, request int, order bool) []models.Artist {
 	sort.Slice(artists, func(i, j int) bool {
 		// Tri par ordre croissant ou décroissant selon "order" (true = croissant, false = décroissant)
 		if order {
@@ -17,7 +20,7 @@ func SortByCreationDate(artists []Artist, request int, order bool) []Artist {
 }
 
 // Fonction pour trier les groupes par ordre alphabétique
-func SortAlpha(artists []Artist, order bool) []Artist {
+func SortAlpha(artists []models.Artist, order bool) []models.Artist {
 	sort.Slice(artists, func(i, j int) bool {
 		// Tri par ordre croissant ou décroissant selon "order" (true = croissant, false = décroissant)
 		if order {
@@ -31,7 +34,7 @@ func SortAlpha(artists []Artist, order bool) []Artist {
 }
 
 // Fonction pour remettre le tri par défaut (par id)
-func SortByID(artists []Artist) []Artist {
+func SortByID(artists []models.Artist) []models.Artist {
 	sort.Slice(artists, func(i, j int) bool {
 		return artists[i].ID < artists[j].ID
 	})

@@ -1,6 +1,7 @@
 package handlers
 
 import (
+	"groupie-tracker/models"
 	"groupie-tracker/utils"
 	"groupie-tracker/utils/filters"
 	"html/template"
@@ -25,7 +26,7 @@ func SearchHandler(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
-	var filteredArtists []utils.Artist
+	var filteredArtists []models.Artist
 	// Recherche de concordance entre le query et la liste d’information disponible sur les groupes/artistes
 	for _, artist := range utils.FullArtistList {
 		if strings.Contains(strings.ToLower(artist.Name), query) {
@@ -63,7 +64,7 @@ func SearchHandler(w http.ResponseWriter, r *http.Request) {
 
 	// on crée la structure qui contient tous les résultats trouvés
 	data := struct {
-		Artists []utils.Artist
+		Artists []models.Artist
 	}{
 		Artists: filteredArtists,
 	}

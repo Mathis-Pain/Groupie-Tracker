@@ -3,28 +3,16 @@ package utils
 import (
 	"encoding/json"
 	"fmt"
+	"groupie-tracker/models"
 	"sort"
 )
 
-// struct pour récupérer les dates au lieu associé
-type DatesLoc struct {
-	ID             int                 `json:"id"`
-	DatesLocations map[string][]string `json:"datesLocations"`
-}
-
-// struct pour obtenir les deux information indépendemment pour les traiter
-type AdaptedDateLoc struct {
-	ID       int
-	Location string
-	Dates    []string
-}
-
 // fonction qui récupère les données pour un id donné
-func GetDateLocations(id int) []AdaptedDateLoc {
+func GetDateLocations(id int) []models.AdaptedDateLoc {
 	jsonURL := fmt.Sprint("https://groupietrackers.herokuapp.com/api/relation/", id)
 	content := ReadJson(jsonURL)
-	var DatesLocationBrut DatesLoc
-	var adapted []AdaptedDateLoc
+	var DatesLocationBrut models.DatesLoc
+	var adapted []models.AdaptedDateLoc
 
 	//Récupérer les données et les stocker dans la struct
 	err := json.Unmarshal(content, &DatesLocationBrut)
@@ -35,7 +23,7 @@ func GetDateLocations(id int) []AdaptedDateLoc {
 	//Récupérer des données qui nous intéresse en parcourant les données brutes
 	for location, dates := range DatesLocationBrut.DatesLocations {
 
-		adapted = append(adapted, AdaptedDateLoc{
+		adapted = append(adapted, models.AdaptedDateLoc{
 			ID:       DatesLocationBrut.ID,
 			Location: FormatLocations(location),
 			Dates:    dates,

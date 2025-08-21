@@ -3,6 +3,7 @@ package geoloc
 import (
 	"encoding/json"
 	"fmt"
+	"groupie-tracker/models"
 	"io"
 	"log"
 	"net/http"
@@ -10,13 +11,7 @@ import (
 	"os"
 )
 
-type LatLong struct {
-	Latitude  string `json:"lat"` // Latitude string
-	Longitude string `json:"lon"` // Longitude string
-	Icon      string `json:"icon"`
-}
-
-func ExtractCoordinates(place string) (LatLong, bool) {
+func ExtractCoordinates(place string) (models.LatLong, bool) {
 	// Récupère la clé API pour charger la carte.
 	APIKey := os.Getenv("APIKey")
 
@@ -30,7 +25,7 @@ func ExtractCoordinates(place string) (LatLong, bool) {
 	resp, err := http.Get(requestURL)
 	if err != nil {
 		log.Print("error making geocoding request to LocationIQ: ", err)
-		return LatLong{}, false
+		return models.LatLong{}, false
 	}
 	defer resp.Body.Close()
 
@@ -38,21 +33,21 @@ func ExtractCoordinates(place string) (LatLong, bool) {
 	content, err := io.ReadAll(limitedBody)
 	if err != nil {
 		log.Print("error reading LocationIQ geocoding response body: ", err)
-		return LatLong{}, false
+		return models.LatLong{}, false
 	}
 
 	if resp.StatusCode != http.StatusOK {
 		log.Printf("LocationIQ Geocoder returned non-OK status: %v - %v", resp.StatusCode, string(content))
-		return LatLong{}, false
+		return models.LatLong{}, false
 	}
 
 	// Résultats de recherche de l'API carte pour le lieu demandé
-	var searchResults []LatLong
+	var searchResults []models.LatLong
 
 	err = json.Unmarshal(content, &searchResults)
 	if err != nil {
 		log.Print("error unmarshaling LocationIQ geocoding response : ", err)
-		return LatLong{}, false
+		return models.LatLong{}, false
 	}
 
 	// Garde le lieu le plus pertinent parmi les résultats de recherche

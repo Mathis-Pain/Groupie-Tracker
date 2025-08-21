@@ -1,10 +1,12 @@
 package filters
 
-import "groupie-tracker/utils"
+import (
+	"groupie-tracker/models"
+)
 
 // Fonction pour ne garder que les groupes ayant un certain nombre de membres (peut contenir plusieurs nombres)
-func FilterByMembers(artists []utils.Artist, request []int) []utils.Artist {
-	var filteredList []utils.Artist
+func FilterByMembers(artists []models.Artist, request []int) []models.Artist {
+	var filteredList []models.Artist
 
 	for _, current := range artists {
 		for i := 0; i < len(request); i++ {

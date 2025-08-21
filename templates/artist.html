@@ -3,6 +3,7 @@
   <head>
     <link rel="icon" href="/static/favicon.ico" type="image/x-icon" />
     <link rel="stylesheet" href="/static/style.css" />
+    <script src="../static/script.js"></script>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>{{.Artist.Name}} (Groupie-tracker)</title>
@@ -35,6 +36,7 @@
           placeholder="Recherche"
         />
         <input type="submit" class="submit" />
+        <div id="suggestions" class="suggestions"></div>
       </form>
     </header>
     <div class="artist-container">
@@ -86,78 +88,78 @@
     <div id="map"></div>
 
     <script>
-    // Code pour l'affichage de la carte (code officiel de LocationIQ, le site d'où vient l'API de carte)
-    //Add your LocationIQ Maps Access Token here (not the API token!)
-    locationiq.key = '{{.Key}}';
-    //Define the map and configure the map's theme
-    var map = new maplibregl.Map({
-        container: 'map',
-        style: locationiq.getLayer("Streets"),
-        zoom: 1,
-        center: [0, 0]
-    });
+      // Code pour l'affichage de la carte (code officiel de LocationIQ, le site d'où vient l'API de carte)
+      //Add your LocationIQ Maps Access Token here (not the API token!)
+      locationiq.key = '{{.Key}}';
+      //Define the map and configure the map's theme
+      var map = new maplibregl.Map({
+          container: 'map',
+          style: locationiq.getLayer("Streets"),
+          zoom: 1,
+          center: [0, 0]
+      });
 
-    //Define layers you want to add to the layer controls; the first element will be the default layer
-    var layerStyles = {
-        "Streets": "streets/vector",
-        "Dark": "dark/vector",
-        "Light": "light/vector"
-    };
+      //Define layers you want to add to the layer controls; the first element will be the default layer
+      var layerStyles = {
+          "Streets": "streets/vector",
+          "Dark": "dark/vector",
+          "Light": "light/vector"
+      };
 
-    map.addControl(new locationiqLayerControl({
-        key: locationiq.key,
-        layerStyles: layerStyles
-    }), 'top-left');
+      map.addControl(new locationiqLayerControl({
+          key: locationiq.key,
+          layerStyles: layerStyles
+      }), 'top-left');
 
 
-    // Partie supplémentaire pour la création de la map en asynchrone
-    // Récupération de la liste des lieux envoyée au chargement de la page 
-    var locations = [
-    {{range .Locations}}
-    "{{.}}",
-    {{end}}
-    ];
+      // Partie supplémentaire pour la création de la map en asynchrone
+      // Récupération de la liste des lieux envoyée au chargement de la page
+      var locations = [
+      {{range .Locations}}
+      "{{.}}",
+      {{end}}
+      ];
 
-    // Utilise les données pour appeler la fonction GeoHandler et créer la carte
-    fetch('/api/geocode', {
-        method: 'POST',
-        headers: {
-            'Content-Type': 'application/json'
-        },
-        body: JSON.stringify({ locations: locations }) // Send the list of locations in the request body
-    })
-    // Ajoute ensuite les marqueurs selon les données obtenues par la fonction
-    .then(response => response.json())
-    .then(data => {
-        var concertData = data.Coordinates; // Use '.coordinates' to match the JSON key
+      // Utilise les données pour appeler la fonction GeoHandler et créer la carte
+      fetch('/api/geocode', {
+          method: 'POST',
+          headers: {
+              'Content-Type': 'application/json'
+          },
+          body: JSON.stringify({ locations: locations }) // Send the list of locations in the request body
+      })
+      // Ajoute ensuite les marqueurs selon les données obtenues par la fonction
+      .then(response => response.json())
+      .then(data => {
+          var concertData = data.Coordinates; // Use '.coordinates' to match the JSON key
 
-        concertData.forEach(function(concert) {
-            // Vérifie que les coordonées sont valides avant de créer un marqueur
-            if (concert.Latitude && concert.Longitude) {
-                // Place un marqueur
-                var marker = new maplibregl.Marker()
-                    .setLngLat([concert.Longitude, concert.Latitude]) // Longitude - latitude
-                    .addTo(map);
+          concertData.forEach(function(concert) {
+              // Vérifie que les coordonées sont valides avant de créer un marqueur
+              if (concert.Latitude && concert.Longitude) {
+                  // Place un marqueur
+                  var marker = new maplibregl.Marker()
+                      .setLngLat([concert.Longitude, concert.Latitude]) // Longitude - latitude
+                      .addTo(map);
 
-                // Place une infobulle (popup) contenant le nom du lieu de concert
-                var popup = new maplibregl.Popup({ offset: 25 })
-                    .setHTML('<h3>' + concert.Name + '</h3>'); // Use concert.name, not JSON.parse(concert.Location)
-                marker.setPopup(popup);
-            }
-        });
+                  // Place une infobulle (popup) contenant le nom du lieu de concert
+                  var popup = new maplibregl.Popup({ offset: 25 })
+                      .setHTML('<h3>' + concert.Name + '</h3>'); // Use concert.name, not JSON.parse(concert.Location)
+                  marker.setPopup(popup);
+              }
+          });
 
-        // Modifie le placement de la carte pour zoomer sur la zone des concerts
-        if (concertData.length > 0) {
-            var bounds = new maplibregl.LngLatBounds();
-            concertData.forEach(function(concert) {
-               if (concert.Latitude && concert.Longitude) {
-                    bounds.extend([concert.Longitude, concert.Latitude]);
-                }
-            });
-            map.fitBounds(bounds, { padding: 50 });
-        }
-    })
-    .catch(error => console.error('Error fetching geocode data:', error));
-</script>
+          // Modifie le placement de la carte pour zoomer sur la zone des concerts
+          if (concertData.length > 0) {
+              var bounds = new maplibregl.LngLatBounds();
+              concertData.forEach(function(concert) {
+                 if (concert.Latitude && concert.Longitude) {
+                      bounds.extend([concert.Longitude, concert.Latitude]);
+                  }
+              });
+              map.fitBounds(bounds, { padding: 50 });
+          }
+      })
+      .catch(error => console.error('Error fetching geocode data:', error));
+    </script>
   </body>
 </html>

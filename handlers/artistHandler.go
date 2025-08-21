@@ -1,6 +1,7 @@
 package handlers
 
 import (
+	"groupie-tracker/models"
 	"groupie-tracker/utils"
 	"html/template"
 	"log"
@@ -43,8 +44,8 @@ func ArtistHandler(w http.ResponseWriter, r *http.Request) {
 	// Variables pour les goroutines
 	var (
 		wg        sync.WaitGroup
-		datesLoc  []utils.AdaptedDateLoc
-		artist    utils.Artist
+		datesLoc  []models.AdaptedDateLoc
+		artist    models.Artist
 		video     string
 		locations []string
 	)
@@ -71,13 +72,7 @@ func ArtistHandler(w http.ResponseWriter, r *http.Request) {
 	wg.Wait()
 
 	// Données pour le template
-	data := struct {
-		DatesLoc  []utils.AdaptedDateLoc
-		Artist    utils.Artist
-		Video     string
-		Key       string
-		Locations []string // Liste des villes dans une slice à part pour le chargement différé de la carte
-	}{
+	data := models.DataArtistHandler{
 		DatesLoc:  datesLoc,
 		Artist:    artist,
 		Video:     video,

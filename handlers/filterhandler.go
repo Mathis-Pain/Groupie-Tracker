@@ -1,6 +1,7 @@
 package handlers
 
 import (
+	"groupie-tracker/models"
 	"groupie-tracker/utils"
 	"groupie-tracker/utils/filters"
 	"log"
@@ -9,16 +10,9 @@ import (
 	"strings"
 )
 
-type Filters struct {
-	Location   string
-	Year       [2]int
-	FirstAlbum [2]int
-	Members    []int
-}
-
 func FilterHandlers(w http.ResponseWriter, r *http.Request) {
 
-	var FilterList Filters
+	var FilterList models.Filters
 	// Récupère les demandes de filtres dans l'URL
 	FilterList.Location = strings.ToLower(r.URL.Query().Get("location"))
 	FilterList.Year[0], _ = strconv.Atoi(r.URL.Query().Get("yearmin"))
@@ -64,7 +58,7 @@ func FilterHandlers(w http.ResponseWriter, r *http.Request) {
 		}
 	}
 	data := struct {
-		Artists []utils.Artist
+		Artists []models.Artist
 	}{
 		Artists: artists,
 	}

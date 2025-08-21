@@ -1,16 +1,16 @@
 package filters
 
 import (
-	"groupie-tracker/utils"
+	"groupie-tracker/models"
 	"log"
 	"strconv"
 	"strings"
 )
 
 // Filtre pour ne garder que les groupes dont le premier album date d'après la date demandée (par année)
-func FilterByFirstAlbum(artists []utils.Artist, request [2]int) []utils.Artist {
+func FilterByFirstAlbum(artists []models.Artist, request [2]int) []models.Artist {
 
-	var filteredList []utils.Artist
+	var filteredList []models.Artist
 
 	for _, current := range artists {
 		// Récupère l'année de sortie du premier album au format int
