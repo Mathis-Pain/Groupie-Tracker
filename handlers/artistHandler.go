@@ -37,7 +37,11 @@ func ArtistHandler(w http.ResponseWriter, r *http.Request) {
 
 	// Vérifie que l'artiste existe
 	if id > len(artists) {
-		utils.NotFoundHandler(w)
+		err := NotFoundSearchRequest.Execute(w, r)
+		if err != nil {
+			log.Println("Non execution template")
+			utils.InternalServError(w)
+		}
 		return
 	}
 
