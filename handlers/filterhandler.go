@@ -35,11 +35,11 @@ func FilterHandlers(w http.ResponseWriter, r *http.Request) {
 	artists := utils.FullArtistList
 
 	// Premier tri par rapport à la date de début de carrière (si ce n'est pas la date par défaut)
-	if FilterList.Year[0] != 1965 && FilterList.Year[1] != 2025 {
+	if FilterList.Year[0] != 1965 || FilterList.Year[1] != 2025 {
 		artists = filters.FilterByCreationDate(artists, FilterList.Year)
 	}
 	// Deuxième tri par rapport à la sortie du premier album (si ce n'est pas la date par défaut)
-	if FilterList.FirstAlbum[0] != 1965 && FilterList.FirstAlbum[1] != 2025 {
+	if FilterList.FirstAlbum[0] != 1965 || FilterList.FirstAlbum[1] != 2025 {
 		artists = filters.FilterByFirstAlbum(artists, FilterList.FirstAlbum)
 	}
 	// Troisième tri par rapport au nombre de membres (si un nombre a été sélectionné)

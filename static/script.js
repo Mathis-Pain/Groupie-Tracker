@@ -1,18 +1,17 @@
-  // ---------------------- Fonction pour la gestion des range dans la liste des filtres
+// ---------------------- Fonction pour la gestion des range dans la liste des filtres
 document.addEventListener("DOMContentLoaded", () => {
-  
   // Distance minimum de deux années pour éviter la superposition des sliders
-  const minSep = 2; 
+  const minSep = 2;
 
   function setupDualRangeSlider(dualRangeElement) {
-  // ---------- Création des variables pour influencer plus facilement les éléments
-  // Barre du slider
+    // ---------- Création des variables pour influencer plus facilement les éléments
+    // Barre du slider
     const rangeSlider = dualRangeElement.querySelector(".range-slider");
     const rangeSelected = dualRangeElement.querySelector(".range-selected");
-  // Minimum et maximum actuellement sélectionnés sur le slider
+    // Minimum et maximum actuellement sélectionnés sur le slider
     const minInput = dualRangeElement.querySelector("input.min");
     const maxInput = dualRangeElement.querySelector("input.max");
-  // Zone d'affichage des années sélectionnées
+    // Zone d'affichage des années sélectionnées
     const minYear = dualRangeElement.querySelector(".min-value");
     const maxYear = dualRangeElement.querySelector(".max-value");
 
@@ -22,12 +21,12 @@ document.addEventListener("DOMContentLoaded", () => {
 
       // S'assure que la distance minimum de 2 années entre les sliders est respectée
       if (maxVal - minVal < minSep) {
-            if (minVal > maxVal - minSep) {
-                minInput.value = maxVal - minSep;
-            }
-            if (maxVal < minVal + minSep) {
-                maxInput.value = minVal + minSep;
-            }
+        if (minVal > maxVal - minSep) {
+          minInput.value = maxVal - minSep;
+        }
+        if (maxVal < minVal + minSep) {
+          maxInput.value = minVal + minSep;
+        }
 
         // Puis change la valeur minimum et la valeur maximum en fonction des données entrées dans le slider
         minVal = parseInt(minInput.value);
@@ -37,7 +36,7 @@ document.addEventListener("DOMContentLoaded", () => {
       // Création des variables pour le minimum et le maximum afin de ne pas dépasser la limite (1965 - 2025)
       // Récupération de l'écart maximal entre les deux pour le calcul du pourcentage
       const minRange = parseInt(minInput.min);
-      const maxRange = parseInt(minInput.max); 
+      const maxRange = parseInt(minInput.max);
       const totalRange = maxRange - minRange;
 
       // Calcule la zone sélectionnée pour l'affichae visuel dans la barre du slider
@@ -56,7 +55,7 @@ document.addEventListener("DOMContentLoaded", () => {
     // ------------------ Fonction pour pouvoir sélectionner en cliquant directement sur la barre
     function handleTrackClick(e) {
       const sliderRect = rangeSlider.getBoundingClientRect();
-      const clickX = e.clientX - sliderRect.left; 
+      const clickX = e.clientX - sliderRect.left;
       const trackWidth = sliderRect.width;
 
       // Calcule la valeur à sélectionnée par le clic
@@ -64,7 +63,8 @@ document.addEventListener("DOMContentLoaded", () => {
       const maxRange = parseInt(minInput.max);
       const totalRange = maxRange - minRange;
 
-      const clickedValue = Math.round((clickX / trackWidth) * totalRange) + minRange;
+      const clickedValue =
+        Math.round((clickX / trackWidth) * totalRange) + minRange;
 
       let minVal = parseInt(minInput.value);
       let maxVal = parseInt(maxInput.value);
@@ -76,14 +76,13 @@ document.addEventListener("DOMContentLoaded", () => {
         maxInput.value = Math.max(clickedValue, minVal + minSep);
       }
 
-
       // Dispatch an 'input' event to trigger the updateSlider function
       // This ensures all connected logic (like rangeSelected styling and value display)
       // is updated automatically.
-      const event = new Event('input', { bubbles: true });
+      const event = new Event("input", { bubbles: true });
       minInput.dispatchEvent(event); // Dispatch on minInput, but maxInput would also work
-                                    // if it's the one that moved.
-                                    // A more robust solution might check which one actually changed.
+      // if it's the one that moved.
+      // A more robust solution might check which one actually changed.
     }
 
     // Mise en place des sliders au chargement de la page
